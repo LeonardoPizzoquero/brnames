@@ -8,7 +8,7 @@
 - Order of the 27 states: RO, AC, AM, RR, PA, AP, TO, MA, PI, CE, RN, PB, PE, AL, SE, BA, MG, ES, RJ, SP, PR, SC, RS, MS, MT, GO, DF.
 - Other names: `https://servicodados.ibge.gov.br/api/v3/nomes/2022/nome/{name}?localidade={state code}`, field `decadas`.
 - The same data as CSV: [data/](https://github.com/LeonardoPizzoquero/brnames/tree/main/data).
-- The 294 names that took off in a single year, from 1950 to 1994: [data/takeoffs.csv](https://github.com/LeonardoPizzoquero/brnames/blob/main/data/takeoffs.csv).
+- The 365 names that took off in a single year, from 1945 to 2001: [data/takeoffs.csv](https://github.com/LeonardoPizzoquero/brnames/blob/main/data/takeoffs.csv).
 - A link to a name: `https://brnames.leonardopizzoquero.dev/nome/gabriel`.
 
 ## Read it right

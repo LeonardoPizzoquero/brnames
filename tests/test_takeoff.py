@@ -8,7 +8,16 @@ import numpy as np
 import pytest
 
 from brnames.cli import main
-from brnames.takeoff import FIRST_YEAR, LAST_YEAR, YearTable, acceleration, coincidences, event_effect, largest_jump
+from brnames.takeoff import (
+    FIRST_YEAR,
+    LAST_YEAR,
+    YearTable,
+    acceleration,
+    clear_jump,
+    coincidences,
+    event_effect,
+    largest_jump,
+)
 
 ROOT = Path(__file__).parents[1]
 YEARS = LAST_YEAR - FIRST_YEAR + 1
@@ -37,6 +46,22 @@ def test_a_steady_rise_is_not_a_jump(table: YearTable) -> None:
     assert not jump.is_clear
     assert acceleration(table, "STEADY", 1970) == pytest.approx(0, abs=0.02)
     assert (acceleration(table, "STAR", 1970) or 0) > 2
+
+
+def test_the_site_shows_the_largest_clear_jump_and_later_years() -> None:
+    row = np.zeros(LAST_YEAR - FIRST_YEAR + 5)
+    row[1981 - FIRST_YEAR : 1984 - FIRST_YEAR] = 2, 12, 10
+    late = np.zeros(len(row))
+    late[1999 - FIRST_YEAR :] = 9
+    table = YearTable({"HIDDEN": row, "LATE": late}, np.full(len(row), 5_000.0))
+    largest, clear, later = largest_jump(table, "HIDDEN"), clear_jump(table, "HIDDEN"), clear_jump(table, "LATE")
+    assert largest is not None
+    assert clear is not None
+    assert later is not None
+    assert (largest.year, largest.is_clear) == (1981, False)
+    assert clear.year == 1982
+    assert later.year == 1999
+    assert largest_jump(table, "LATE") is None
 
 
 def test_needs_enough_people(table: YearTable) -> None:

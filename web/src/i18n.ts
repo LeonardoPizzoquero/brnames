@@ -72,6 +72,7 @@ const pt = {
   yearLabel: 'Ano',
   yearText: 'Quantas vezes o nome ficou mais comum que nos quatro anos anteriores:',
   yearNone: 'Nenhum nome deu um salto claro nesse ano. Tente um ano vizinho.',
+  yearLimit: 'Os anos vêm de candidatos a eleições. Entre os nascidos depois de 2001, ainda há poucos.',
   times: (times: string) => `${times}×`,
   leadTitle: 'Onde os nomes chegam primeiro',
   leadText: (names: number) =>
@@ -87,7 +88,7 @@ const pt = {
   leadHigh: '4,6 antes',
   study: 'Ler a pesquisa e baixar os dados',
   source:
-    'Fonte: IBGE, Censo 2022. Conta só o primeiro nome, sem acento. O estado é onde a pessoa morava em 2022, não onde nasceu, e quem já tinha morrido não aparece. O ano em que um nome explodiu vem da data de nascimento de 2,3 milhões de candidatos a eleições (TSE), nascidos de 1945 a 1995.',
+    'Fonte: IBGE, Censo 2022. Conta só o primeiro nome, sem acento. O estado é onde a pessoa morava em 2022, não onde nasceu, e quem já tinha morrido não aparece. O ano em que um nome explodiu vem da data de nascimento de 2,3 milhões de candidatos a eleições (TSE), nascidos de 1945 a 2002.',
   visits: 'Esta página conta visitas com o Google Analytics.',
   madeBy: 'Feito por',
   mapLabel: (name: string, born: string) => `Mapa do Brasil: ${name}, ${born}`,
@@ -144,6 +145,7 @@ const en: typeof pt = {
   yearLabel: 'Year',
   yearText: 'How many times as common as in the four years before:',
   yearNone: 'No name made a clear jump in that year. Try a year nearby.',
+  yearLimit: 'The years come from candidates in elections. Few of those born after 2001 have run yet.',
   times: (times) => `${times}×`,
   leadTitle: 'Where names arrive first',
   leadText: (names) =>
@@ -159,7 +161,7 @@ const en: typeof pt = {
   leadHigh: '4.6 before',
   study: 'Read the study and get the data',
   source:
-    'Source: IBGE, 2022 census. Only first names, without accents. The state is where people lived in 2022, not where they were born, and people who had died are not counted. The year a name took off comes from the birth dates of 2.3 million candidates in elections (TSE), born from 1945 to 1995.',
+    'Source: IBGE, 2022 census. Only first names, without accents. The state is where people lived in 2022, not where they were born, and people who had died are not counted. The year a name took off comes from the birth dates of 2.3 million candidates in elections (TSE), born from 1945 to 2002.',
   visits: 'This page counts visits with Google Analytics.',
   madeBy: 'Made by',
   mapLabel: (name, born) => `Map of Brazil: ${name}, ${born}`,

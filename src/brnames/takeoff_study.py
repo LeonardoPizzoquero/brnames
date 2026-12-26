@@ -11,13 +11,13 @@ from typing import Any
 import numpy as np
 
 from brnames.takeoff import (
-    CLEAR_SCORE,
     FIRST_YEAR,
     LEAST_PEOPLE,
     Effect,
     Event,
     Jump,
     YearTable,
+    clear_jump,
     coincidences,
     event_effect,
     largest_jump,
@@ -99,25 +99,27 @@ def run_takeoff_study(data: Path, known: Path) -> dict[str, Any]:
 
 def write_takeoffs(data: Path, output: Path) -> int:
     """The clear take-offs for the site, each with an event of the list if one coincides."""
-    table = YearTable.load(data / "years.csv.gz")
-    events = json.loads((data / "events.json").read_text(encoding="utf-8"))
+    table = YearTable.load(data / "births.csv.gz")
+    lists = [json.loads((data / file).read_text(encoding="utf-8")) for file in ("events.json", "events_recent.json")]
+    cups = [cup for events in lists for cup in events["world_cups"]]
+    telenovelas = [show for events in lists for show in events["telenovelas"]]
 
     def event_of(jump: Jump) -> tuple[str, str]:
         years = (jump.year, jump.year - 1)
-        for cup in events["world_cups"]:
+        for cup in cups:
             if cup["year"] in years and jump.name in cup["players"]:
                 return "world_cup", str(cup["year"])
-        for show in events["telenovelas"]:
+        for show in telenovelas:
             if show["year"] in years and jump.name in show["characters"][:SHOWN_CHARACTERS]:
                 return "telenovela", f"{show['title']} ({show['year']})"
         return "", ""
 
-    clear = sorted((jump for jump in _jumps(table) if jump.is_clear), key=lambda jump: (jump.year, -jump.score))
+    clear = [jump for name in table.counts if (jump := clear_jump(table, name))]
+    clear.sort(key=lambda jump: (jump.year, -jump.score))
     with output.open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["name", "year", "ratio", "score", "people", "event", "event_name"])
         for jump in clear:
             row = [jump.name, jump.year, round(jump.ratio, 1), round(jump.score, 1), jump.people]
             writer.writerow([*row, *event_of(jump)])
-    assert all(jump.score >= CLEAR_SCORE for jump in clear)
     return len(clear)

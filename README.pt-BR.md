@@ -58,9 +58,11 @@ primeira pesquisa foi escrita e testada com o Censo 2010.
 | `data/country_2022.csv.gz`, `data/totals_2022.csv` | os mesmos nomes no país inteiro |
 | `data/people_2022.csv` | todas as pessoas por estado e década de nascimento, Censo 2022 |
 | `data/names.csv.gz`, `data/country.csv.gz` | 5.093 nomes, Censo 2010 |
-| `data/years.csv.gz` | 3.522 nomes por ano de nascimento, entre candidatos a eleições |
-| `data/takeoffs.csv` | os 294 saltos claros, com o evento que coincide, se houver |
+| `data/years.csv.gz` | 3.522 nomes por ano de nascimento, entre candidatos a eleições de 2000 a 2024, como no estudo |
+| `data/births.csv.gz` | o mesmo com as eleições de 2026 e nascidos até 2002, para o site |
+| `data/takeoffs.csv` | os 365 saltos claros de 1945 a 2001, com o evento que coincide, se houver |
 | `data/events.json` | personagens de 181 novelas e 12 seleções da Copa |
+| `data/events_recent.json` | o mesmo de 1995 a 2001, para o site |
 | `data/spellings.csv` | os acentos mais usados em 805 nomes |
 | `data/cities.csv.gz`, `data/cities.csv` | os 344 nomes da pesquisa em 154 cidades, e as cidades |
 | `data/states.csv` | estados: capital, renda por pessoa em 1991, pessoas por década de nascimento |
