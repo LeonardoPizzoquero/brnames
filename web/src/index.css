@@ -70,16 +70,9 @@ button.quiet:hover {
 
 /* The boat, on the river */
 .hull {
-  --near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='60'%3E%3Cpath d='M0 59V34C14 20 30 24 38 30C46 10 74 8 86 26C98 16 118 18 126 30C140 14 168 6 184 26C196 18 212 22 220 32C232 12 262 10 276 28C290 18 306 22 314 30C328 20 350 22 360 34V59Z' fill='%2389b9a3'/%3E%3C/svg%3E");
-  --far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='70'%3E%3Cpath d='M0 69V40C30 26 60 34 84 30C116 14 150 24 176 34C206 20 240 16 270 30C300 22 330 34 356 32C390 12 430 18 456 34C480 28 505 32 520 40V69Z' fill='%23b9d6c9'/%3E%3C/svg%3E");
   position: relative;
-  /* The river bank at dawn: near trees, far trees, sun, sky. The last row of each tree tile is empty, or its
-     colour shows as a line above the trees when the browser scales the page. */
-  background:
-    var(--near) repeat-x bottom 1.6rem left / 360px 60px,
-    var(--far) repeat-x bottom 2.7rem left 90px / 520px 70px,
-    radial-gradient(circle at 47% calc(100% - 7.2rem), #fff3d6 0 2.6rem, transparent 2.65rem),
-    linear-gradient(#cfe5ee, #e3eff0 55%, #fdeccf calc(100% - 3rem));
+  /* The river bank ends where the waves begin. Above the picture, the sky goes on in its own colour. */
+  background: #c3e5ee url('./river-bank.webp') no-repeat right bottom 3.1rem / max(100%, 76rem) auto;
   overflow: hidden;
 }
 
@@ -127,7 +120,8 @@ button.quiet:hover {
 }
 
 .ask {
-  padding-bottom: 4.4rem;
+  /* Stays in the sky: the trees grow with the width of the picture. */
+  padding-bottom: calc(2.4rem + 5.4vw);
 }
 
 .ask h1 {
@@ -584,8 +578,12 @@ footer p + p {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .hull {
+    background-size: max(100%, 62rem) auto;
+  }
+
   .ask {
-    padding-bottom: 0;
+    padding-bottom: 2.7rem;
   }
 
   .bar-value {

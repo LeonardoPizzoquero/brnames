@@ -17,7 +17,9 @@ typed, and the boat arrives with it.
 | Night  | `#10272F`              | text                                                   |
 | Red    | `#D3222A`              | upper half of the letters, stripes, and "behind"       |
 | Yellow | `#FFC01F`              | the shadow of the letters and a stripe, never for text |
-| Shore  | `#A5CBB6`              | the trees, once                                        |
+
+**Picture.** `src/river-bank.webp`, the bank of the river at dawn, was generated with an image model for this page. It is cut where
+the water begins, because the waves are drawn in CSS. The upper left stays empty for the title and the field.
 
 **Type.** Alfa Slab One only for the painted name and the wordmark. Schibsted Grotesk for everything else.
 
