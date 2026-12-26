@@ -16,6 +16,7 @@ const table = (text) => {
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 
 const states = table(read('data/states.csv'));
+const people2022 = new Map(table(read('data/people_2022.csv')).map((row) => [row.state, row]));
 const shapes = JSON.parse(read('data/states.geojson')).features;
 const drawn = toPaths(states.map((state) => shapes.find((shape) => String(shape.properties.codarea) === state.code)));
 const brazil = {
@@ -26,9 +27,9 @@ const brazil = {
     code: Number(state.code),
     name: state.name,
     ...drawn.shapes[i],
-    people: Object.keys(state)
-      .filter((column) => column.startsWith('people_'))
-      .map((column) => Number(state[column])),
+    people: Object.entries(people2022.get(state.state))
+      .filter(([column]) => column !== 'code' && column !== 'state')
+      .map(([, value]) => Number(value)),
   })),
 };
 
@@ -40,11 +41,16 @@ const packed = (path) =>
       const [name, place, ...counts] = line.split(',');
       return { name, place, counts: counts.map(Number) };
     });
+const totals = new Map(table(read('data/totals_2022.csv')).map((row) => [row.name, Number(row.people)]));
 // The country is more than the sum of the states: IBGE hides small counts.
 const names = new Map(
-  packed('data/country.csv.gz').map(({ name, counts }) => [name, { country: counts, states: states.map(() => 0) }]),
+  packed('data/country_2022.csv.gz').map(({ name, counts }) => [
+    name,
+    { country: counts, total: totals.get(name), states: states.map(() => 0) },
+  ]),
 );
-for (const { name, place, counts } of packed('data/names.csv.gz')) names.get(name).states[order.get(place)] = counts;
+for (const { name, place, counts } of packed('data/names_2022.csv.gz'))
+  names.get(name).states[order.get(place)] = counts;
 
 const shards = new Map();
 for (const [name, counts] of names) {
@@ -57,12 +63,43 @@ rmSync(publicNames, { recursive: true, force: true });
 mkdirSync(publicNames, { recursive: true });
 for (const [key, shard] of shards) writeFileSync(new URL(`${key}.json`, publicNames), JSON.stringify(shard));
 
-const people = ({ country }) => country.reduce((sum, value) => sum + value, 0);
 const popular = [...names]
-  .map(([name, counts]) => [name, people(counts)])
+  .map(([name, { total }]) => [name, total])
   .sort((a, b) => b[1] - a[1])
   .slice(0, PRERENDERED)
   .map(([name]) => name);
+
+// Take-offs, each with its curve: people with the name in every 10,000 born in the year.
+const FIRST_SHOWN = 1945;
+const LAST_SHOWN = 1995;
+const years = lines(gunzipSync(readFileSync(new URL('data/years.csv.gz', root))).toString('utf8')).map((line) =>
+  line.split(','),
+);
+const from = years[0].indexOf(String(FIRST_SHOWN));
+const to = years[0].indexOf(String(LAST_SHOWN)) + 1;
+const born = new Map(years.slice(1).map(([name, ...counts]) => [name, counts.map(Number)]));
+const everyone = born.get('*');
+const takeoffs = lines(read('data/takeoffs.csv'))
+  .slice(1)
+  .map((line) => {
+    const [name, year, ratio, , , event, ...title] = line.split(',');
+    const row = born.get(name);
+    const curve = [];
+    for (let i = from - 1; i < to - 1; i += 1) curve.push(Number(((10_000 * row[i]) / everyone[i]).toFixed(1)));
+    return {
+      name,
+      year: Number(year),
+      ratio: Number(ratio),
+      event,
+      title: title.join(',').replace(/^"|"$/g, ''),
+      curve,
+    };
+  });
+const spellings = Object.fromEntries(
+  table(read('data/spellings.csv'))
+    .filter((row) => names.has(row.name) || takeoffs.some((takeoff) => takeoff.name === row.name))
+    .map((row) => [row.name, row.spelling[0] + row.spelling.slice(1).toLowerCase()]),
+);
 
 const study = JSON.parse(read('study/results.json'));
 const generated = new URL('src/generated/', web);
@@ -70,6 +107,11 @@ mkdirSync(generated, { recursive: true });
 writeFileSync(new URL('brazil.json', generated), JSON.stringify(brazil));
 writeFileSync(new URL('shards.json', generated), JSON.stringify([...shards.keys()].sort()));
 writeFileSync(new URL('popular.json', generated), JSON.stringify(popular));
+writeFileSync(new URL('spellings.json', generated), JSON.stringify(spellings));
+writeFileSync(
+  new URL('takeoffs.json', generated),
+  JSON.stringify({ first: FIRST_SHOWN, last: LAST_SHOWN, names: takeoffs }),
+);
 writeFileSync(
   new URL('lead.json', generated),
   JSON.stringify({

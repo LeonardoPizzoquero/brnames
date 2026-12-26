@@ -1,4 +1,4 @@
-import { displayName } from './names.ts';
+import { displayName, withAccents } from './names.ts';
 import type { Language } from './i18n.ts';
 
 export interface Route {
@@ -12,7 +12,7 @@ export function readRoute(location: Pick<Location, 'pathname' | 'search'>): Rout
   const [, page, slug = ''] = location.pathname.split('/');
   let name = '';
   try {
-    if (page === 'nome') name = displayName(decodeURIComponent(slug));
+    if (page === 'nome') name = withAccents(displayName(decodeURIComponent(slug)));
   } catch {
     // A broken address has no name.
   }

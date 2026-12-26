@@ -34,6 +34,8 @@ Or see Maria Raimundo ...  ~\\_________________/~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [ map of Brazil ]           | [ bars by decade = the control ]
                             | 932,449 people. Most common ...
+Took off in 1962            [ curve by year ]
+Names of the year you were born [ year ] Amarildo 39x ...
 Where names arrive first    [ map, years ahead or behind ]
 ```
 

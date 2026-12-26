@@ -1,0 +1,45 @@
+{
+  "T1_lead_characters": {
+    "names": 226,
+    "events": 412,
+    "difference": 0.103,
+    "interval_95": [
+      0.008,
+      0.205
+    ],
+    "percent": 11
+  },
+  "T2_world_cup_players": {
+    "names": 51,
+    "events": 96,
+    "difference": 0.113,
+    "interval_95": [
+      0.011,
+      0.228
+    ],
+    "percent": 12
+  },
+  "minor_characters": {
+    "names": 601,
+    "events": 2434,
+    "difference": 0.019,
+    "interval_95": [
+      -0.035,
+      0.074
+    ],
+    "percent": 2
+  },
+  "T3_lead_minus_minor": {
+    "difference": 0.084,
+    "interval_95": [
+      -0.03,
+      0.195
+    ]
+  },
+  "T4_largest_jumps": {
+    "jumps": 100,
+    "with_an_event": 21,
+    "with_shuffled_years": 8.0,
+    "p_value": 0.001
+  }
+}

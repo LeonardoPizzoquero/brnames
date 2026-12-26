@@ -326,7 +326,7 @@ footer {
   padding-top: 2.5rem;
 }
 
-.lead-section:first-child {
+.birth-year:first-child {
   border-top: 0;
 }
 
@@ -433,7 +433,7 @@ h2 {
 
 .bars {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 2px;
   margin-top: 0.5rem;
 }
@@ -498,6 +498,86 @@ h2 {
 .bar:has(:focus-visible) {
   outline: 3px solid var(--night);
   outline-offset: 1px;
+}
+
+.takeoff {
+  border-top: 2px solid #b9d0d7;
+  padding-top: 1rem;
+}
+
+.takeoff h2 {
+  font-size: 1.5rem;
+}
+
+.takeoff p {
+  margin-top: 0.4rem;
+}
+
+.takeoff svg {
+  display: block;
+  width: 100%;
+  margin-top: 0.8rem;
+  overflow: visible;
+}
+
+.takeoff .area {
+  fill: rgb(116 170 187 / 0.35);
+}
+
+.takeoff .line {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.takeoff .mark {
+  stroke: var(--red);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.takeoff text {
+  font-size: 13px;
+  fill: var(--quiet);
+}
+
+.birth-year {
+  border-top: 2px solid #b9d0d7;
+  padding-block: 2.5rem;
+}
+
+.birth-year p {
+  margin-top: 0.9rem;
+}
+
+.birth-year select {
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+  margin-left: 0.4rem;
+  padding-inline: 0.7rem;
+  color: var(--night);
+  background: #fff;
+  border: 2px solid var(--deep);
+  border-radius: 0.3rem;
+}
+
+.birth-year ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.8rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.15rem;
+  min-height: 3.6rem;
+  align-content: start;
+}
+
+.birth-year li a {
+  font-weight: 600;
 }
 
 .actions {

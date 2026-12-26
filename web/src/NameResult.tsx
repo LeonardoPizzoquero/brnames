@@ -8,6 +8,7 @@ import { formatShare, stateName, type Texts } from './i18n.ts';
 import { DECADES, type Counts } from './names.ts';
 import { drawPicture } from './picture.ts';
 import { tellStory } from './story.ts';
+import TakeOff from './TakeOff.tsx';
 
 const STEP_MS = 900;
 
@@ -116,9 +117,14 @@ export default function NameResult({ name, counts, t }: Props) {
         <p className="lead">{t.people(story.people.toLocaleString(t.locale), name)}</p>
         {story.start && <p>{t.start(t.decade(DECADES[story.start.decade]!), story.start.states)}</p>}
         <p>
-          {story.peak === 0 ? t.peakEarly(peakShare) : t.peak(t.decade(DECADES[story.peak]!), peakShare)}{' '}
-          {story.strongest.length > 0 && t.strongest(story.strongest)}
+          {story.rising
+            ? t.rising(peakShare)
+            : story.peak === 0
+              ? t.peakEarly(peakShare)
+              : t.peak(t.decade(DECADES[story.peak]!), peakShare)}{' '}
+          {story.strongest.length > 0 && (story.rising ? t.strongestNow : t.strongest)(story.strongest)}
         </p>
+        <TakeOff name={name} t={t} />
         <div className="actions">
           <button type="button" onClick={() => void send()}>
             {copied ? t.copied : t.share}
@@ -147,7 +153,7 @@ export default function NameResult({ name, counts, t }: Props) {
                 <th scope="col">{t.state}</th>
                 {DECADES.map((year) => (
                   <th scope="col" key={year}>
-                    {year < 1930 ? t.before : year}
+                    {year < 1940 ? t.before : year}
                   </th>
                 ))}
               </tr>

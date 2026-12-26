@@ -12,11 +12,12 @@ const counts = (rate: number[], special: Record<string, number> = {}) => {
   const states = brazil.states.map((state) =>
     rate.map((share, d) => Math.round(share * state.people[d]! * (special[state.id] ?? 1))),
   );
-  return { country: rate.map((_, d) => states.reduce((sum, row) => sum + row[d]!, 0)), states };
+  const country = rate.map((_, d) => states.reduce((sum, row) => sum + row[d]!, 0));
+  return { country, total: country.reduce((sum, people) => sum + people, 0), states };
 };
 
 describe('tellStory', () => {
-  const rising = [0, 0, 0, 0, 0.001, 0.004, 0.01, 0.02, 0.012];
+  const rising = [0, 0, 0, 0, 0.001, 0.004, 0.01, 0.02, 0.012, 0.01];
 
   it('finds the peak and the states where the name is most common', () => {
     const story = tellStory(counts(rising, { BA: 3, RS: 2, AC: 1.5 }));
@@ -32,21 +33,27 @@ describe('tellStory', () => {
     });
   });
 
+  it('knows when a name was still growing in the last decade', () => {
+    expect(tellStory(counts(rising)).rising).toBe(false);
+    expect(tellStory(counts([0, 0, 0, 0, 0, 0, 0.001, 0.002, 0.008, 0.02])).rising).toBe(true);
+  });
+
   it('counts people that the states hide', () => {
     const hidden = {
-      country: [0, 0, 0, 0, 0, 0, 0, 25, 0],
-      states: brazil.states.map(() => [0, 0, 0, 0, 0, 0, 0, 0, 0]),
+      country: [0, 0, 0, 0, 0, 0, 0, 25, 0, 0],
+      total: 31,
+      states: brazil.states.map(() => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
     };
-    expect(tellStory(hidden)).toMatchObject({ people: 25, peak: 7, start: null });
+    expect(tellStory(hidden)).toMatchObject({ people: 31, peak: 7, start: null });
   });
 
   it('has no take-off for a name that was common from the first decade', () => {
-    expect(tellStory(counts([0.05, 0.05, 0.04, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01])).start).toBeNull();
+    expect(tellStory(counts([0.05, 0.05, 0.04, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01])).start).toBeNull();
   });
 
   it('does not name states with a handful of people', () => {
-    const few = brazil.states.map(() => [0, 0, 0, 0, 0, 0, 0, 12, 0]);
-    expect(tellStory({ country: few[0]!.map((n) => n * 27), states: few }).strongest).toEqual([]);
+    const few = brazil.states.map(() => [0, 0, 0, 0, 0, 0, 0, 12, 0, 0]);
+    expect(tellStory({ country: few[0]!.map((n) => n * 27), total: 324, states: few }).strongest).toEqual([]);
   });
 });
 

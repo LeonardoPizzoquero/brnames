@@ -1,11 +1,14 @@
 import io
+import re
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 import pytest
 
 from brnames import ibge
+from brnames.table import STATES, NameTable
 
 
 def test_counts_land_in_the_right_place_and_decade() -> None:
@@ -66,3 +69,31 @@ def test_gives_up_after_many_failures(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("time.sleep", lambda _: None)
     with pytest.raises(urllib.error.URLError):
         ibge.fetch_json("https://example.com")
+
+
+def census_2022(url: str) -> Any:
+    """Ana everywhere in every decade, on two pages with Bia, who lives only in Rio."""
+    page = int(re.findall(r"page=(\d+)", url)[0])
+    place = int(re.findall(r"localidade/(\d+)/", url)[0])
+    if "decada" not in url:
+        items = [
+            {"nome": "ana", "frequencia": 5000},
+            {"nome": "bia", "frequencia": 2500},
+            {"nome": "rara", "frequencia": 9},
+        ]
+        return {"totalPages": 9, "items": items}
+    second = [{"nome": "bia", "frequencia": 3}] if place in (0, 33) else []
+    return {"totalPages": 2, "items": [{"nome": "ana", "frequencia": 7}] if page == 1 else second}
+
+
+def test_downloads_the_2022_census(tmp_path: Path) -> None:
+    ibge.write_census_2022(tmp_path, census_2022)
+    states = NameTable.load(tmp_path / "names_2022.csv.gz", tuple(STATES.values()))
+    country = NameTable.load(tmp_path / "country_2022.csv.gz")
+    assert states.names == ("ANA", "BIA")
+    assert states.decades[0] == "before_1940"
+    assert (states.counts[0] == 7).all()
+    assert states.counts[1].sum() == 3 * len(states.decades)
+    assert states.counts[1, states.places.index("RJ"), 0] == 3
+    assert country.places == ("BR",)
+    assert (tmp_path / "totals_2022.csv").read_text(encoding="utf-8") == "name,people\nANA,5000\nBIA,2500\n"

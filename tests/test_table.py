@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from brnames.table import DECADES, STATES, NameTable
+from brnames.table import DECADES, DECADES_2022, STATES, NameTable
 
 DATA = Path(__file__).parents[1] / "data"
 
@@ -46,3 +46,13 @@ def test_the_data_has_every_state_and_a_country_at_least_as_large() -> None:
     assert states.names == country.names
     assert (states.counts.sum((0, 2)) > 0).all()
     assert states.counts.sum() < country.counts.sum()
+
+
+def test_the_2022_data_goes_together() -> None:
+    states = NameTable.load(DATA / "names_2022.csv.gz", tuple(STATES.values()))
+    country = NameTable.load(DATA / "country_2022.csv.gz")
+    assert states.names == country.names
+    assert states.decades == country.decades == DECADES_2022
+    assert states.counts.sum() < country.counts.sum()
+    enzo = states.names.index("ENZO")
+    assert country.counts[enzo, 0, DECADES_2022.index("2010s")] > 200_000

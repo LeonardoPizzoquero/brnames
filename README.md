@@ -1,13 +1,13 @@
 # brnames
 
-**How first names travelled across Brazil.** The map of any name by state and decade of birth, and a study of which places pick up
-names first.
+**How first names travelled across Brazil.** The map of any name by state and decade of birth, up to 2022, the year in which names took
+off, and two studies: which places pick up names first, and whether telenovelas and World Cups make names.
 
 [**Open the map**](https://brnames.leonardopizzoquero.dev) · [Português](README.pt-BR.md)
 
 [![An Amazon boat with "your name" painted on its hull, on a river at dawn](web/public/card.png)](https://brnames.leonardopizzoquero.dev)
 
-## What the study found
+## Where names arrive first
 
 Rio de Janeiro picks up names about 2.6 years before the rest of the country, and Rondônia 4.6 years after. The rule was
 [written before the data was fetched](study/RULE.md), and the 216 names that decided were read once.
@@ -38,15 +38,30 @@ All the states, and 154 cities, are in [`study/results.json`](study/results.json
 - IBGE hides small counts, and publishes decades, not years. The lead in years is an estimate from decades.
 - The study describes an order. It does not say why it exists, nor that one state copies another.
 
+## The year a name took off
+
+IBGE publishes decades. The birth dates of 2.3 million candidates in elections (TSE) give years, and some names explode in a single one:
+Amarildo in 1962, when he replaced Pelé and Brazil won the World Cup, and Édipo in 1987, with the telenovela *Mandala*.
+
+Among the 100 largest jumps, 21 coincide with a character or a player of [a list made beforehand](study/takeoff/RULE.md), against 8 by
+chance. The average character or player moves a name little: about 11%, below the limit written before the test. The site shows the
+coincidence and says that it may be one.
+
 ## The data
 
-Counts by first name and decade of birth, without accents, from the open
-[names service](https://servicodados.ibge.gov.br/api/docs/nomes?versao=2) of IBGE.
+Counts by first name and decade of birth, without accents, from the open names service of IBGE. The site shows the 2022 census. The first
+study was written and tested on the 2010 census.
 
 | File | Contents |
 |---|---|
-| `data/names.csv.gz` | 5,093 names by state |
-| `data/country.csv.gz` | the same names in the whole country |
+| `data/names_2022.csv.gz` | 5,117 names by state, 2022 census: every name with at least 2,000 people |
+| `data/country_2022.csv.gz`, `data/totals_2022.csv` | the same names in the whole country |
+| `data/people_2022.csv` | everyone by state and decade of birth, 2022 census |
+| `data/names.csv.gz`, `data/country.csv.gz` | 5,093 names, 2010 census |
+| `data/years.csv.gz` | 3,522 names by year of birth, among candidates in elections |
+| `data/takeoffs.csv` | the 294 clear take-offs, with the event that coincides, if any |
+| `data/events.json` | characters of 181 telenovelas and 12 World Cup squads |
+| `data/spellings.csv` | the usual accents of 805 names |
 | `data/cities.csv.gz`, `data/cities.csv` | the 344 study names in 154 cities, and the cities |
 | `data/states.csv` | states: capital, income per person in 1991, people by decade of birth |
 | `data/study_names.csv` | the study names, their group and sex |
@@ -58,23 +73,25 @@ A missing row means "nobody, or too few to publish".
 from pathlib import Path
 from brnames import NameTable
 
-table = NameTable.load(Path("data/names.csv.gz"))
+table = NameTable.load(Path("data/names_2022.csv.gz"))
 rio = table.places.index("RJ")
-print(table.counts[table.names.index("GABRIEL"), rio])  # people by decade of birth
+print(dict(zip(table.decades, table.counts[table.names.index("ENZO"), rio])))
 ```
 
 ## Run it again
 
 ```bash
 pip install -e .
-brnames study                     # all the numbers above, in about half a minute
+brnames study                     # where names arrive first, in about half a minute
+brnames takeoff                   # telenovelas and World Cups, in a few seconds
 ```
 
-The site is in [`web/`](web): `npm install && npm run dev`. It reads 5,093 names from its own files and asks IBGE for the others.
+The site is in [`web/`](web): `npm install && npm run dev`. It reads 5,117 names from its own files and asks IBGE for the others.
 
 ## Sources and credits
 
-Counts, population and borders: IBGE, 2010 census. Income: Atlas do Desenvolvimento Humano, through Ipeadata, weighted by the
+Counts and population: IBGE, 2010 and 2022 censuses; borders: IBGE. Years of birth: candidates in elections, open data of TSE; only counts
+by name and year are here. Telenovelas and squads: Wikipedia, CC BY-SA 4.0. Income: Atlas do Desenvolvimento Humano, through Ipeadata, weighted by the
 population of each city in 1991. The list of names to ask for came from the
 [genero-nomes](https://brasil.io/dataset/genero-nomes/nomes/) data set of Brasil.IO.
 

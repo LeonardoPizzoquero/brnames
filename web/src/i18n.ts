@@ -31,18 +31,20 @@ const pt = {
   hull: 'SEU NOME',
   show: 'Ver o mapa',
   loading: 'Buscando o nome…',
-  notFound: (name: string) =>
-    `O Censo 2010 não divulga ${name}: menos de 20 pessoas tinham esse nome. Tente outra grafia.`,
+  notFound: (name: string) => `O Censo 2022 não divulga ${name}: pouca gente tem esse nome. Tente outra grafia.`,
   failed: 'Não deu para buscar o nome. Confira a internet e tente de novo.',
   retry: 'Tentar de novo',
-  before: 'até 1929',
-  decade: (year: number) => (year < 1930 ? 'até 1929' : year < 2000 ? `anos ${year}` : 'anos 2000'),
-  bornIn: (year: number) => (year < 1930 ? 'nascidos até 1929' : `nascidos nos anos ${year}`),
-  people: (count: string, name: string) => `${count} pessoas chamadas ${name} no Censo 2010.`,
+  before: 'até 1939',
+  decade: (year: number) => (year < 1940 ? 'anos até 1939' : `anos ${year}`),
+  bornIn: (year: number) =>
+    year < 1940 ? 'nascidos até 1939' : year < 2020 ? `nascidos nos anos ${year}` : 'nascidos de 2020 a 2022',
+  people: (count: string, name: string) => `${count} pessoas chamadas ${name} no Censo 2022.`,
   peak: (decade: string, share: string) =>
     share ? `O auge foi nos ${decade}: ${share} em cada mil nascidos.` : `O auge foi nos ${decade}.`,
   peakEarly: (share: string) =>
-    share ? `O auge foi entre os nascidos até 1929: ${share} em cada mil.` : 'O auge foi entre os nascidos até 1929.',
+    share ? `O auge foi entre os nascidos até 1939: ${share} em cada mil.` : 'O auge foi entre os nascidos até 1939.',
+  rising: (share: string) => `O auge é agora: ${share || 'poucos'} em cada mil nascidos de 2020 a 2022.`,
+  strongestNow: (ids: string[]) => `Entre as crianças pequenas, é mais comum ${inPortuguese(ids)}.`,
   strongest: (ids: string[]) => `Nessa época era mais comum ${inPortuguese(ids)}.`,
   start: (decade: string, ids: string[]) => `Começou a pegar nos ${decade}, com mais força ${inPortuguese(ids)}.`,
   decades: 'Nascidos por década, no país',
@@ -59,9 +61,21 @@ const pt = {
   image: 'Baixar a imagem',
   table: 'Ver os números de todos os estados',
   state: 'Estado',
+  tookOff: (year: number) => `Explodiu em ${year}`,
+  tookOffText: (times: string) => `Ficou ${times} vezes mais comum que nos quatro anos anteriores.`,
+  worldCup: (year: string, name: string) =>
+    `Em ${year}, um jogador chamado ${name} foi à Copa pelo Brasil. Pode ser coincidência.`,
+  telenovela: (title: string) =>
+    `A novela ${title} tinha esse nome entre os personagens principais. Pode ser coincidência.`,
+  curve: (from: number, to: number) => `Nascidos por ano, de ${from} a ${to}`,
+  yearTitle: 'Nomes que explodiram no ano em que você nasceu',
+  yearLabel: 'Ano',
+  yearText: 'Quantas vezes o nome ficou mais comum que nos quatro anos anteriores:',
+  yearNone: 'Nenhum nome deu um salto claro nesse ano. Tente um ano vizinho.',
+  times: (times: string) => `${times}×`,
   leadTitle: 'Onde os nomes chegam primeiro',
   leadText: (names: number) =>
-    `O Rio de Janeiro adota os nomes cerca de 2,6 anos antes do resto do país. Rondônia, 4,6 anos depois. O mapa vem de ${names} nomes, e outros 4.749 deram quase a mesma ordem.`,
+    `O Rio de Janeiro adota os nomes cerca de 2,6 anos antes do resto do país. Rondônia, 4,6 anos depois. O mapa vem de ${names} nomes, e outros 4.749 deram quase a mesma ordem. A conta usa o Censo 2010.`,
   leadCapitals:
     'As capitais também saem na frente: as 25 que deu para medir adotam antes do interior do próprio estado.',
   leadUnknown: 'A renda do estado explica pouco dessa ordem.',
@@ -73,7 +87,7 @@ const pt = {
   leadHigh: '4,6 antes',
   study: 'Ler a pesquisa e baixar os dados',
   source:
-    'Fonte: IBGE, Censo 2010. Conta só o primeiro nome, sem acento. O estado é onde a pessoa morava em 2010, não onde nasceu, e quem já tinha morrido não aparece.',
+    'Fonte: IBGE, Censo 2022. Conta só o primeiro nome, sem acento. O estado é onde a pessoa morava em 2022, não onde nasceu, e quem já tinha morrido não aparece. O ano em que um nome explodiu vem da data de nascimento de 2,3 milhões de candidatos a eleições (TSE), nascidos de 1945 a 1995.',
   visits: 'Esta página conta visitas com o Google Analytics.',
   madeBy: 'Feito por',
   mapLabel: (name: string, born: string) => `Mapa do Brasil: ${name}, ${born}`,
@@ -89,19 +103,21 @@ const en: typeof pt = {
   hull: 'YOUR NAME',
   show: 'Show the map',
   loading: 'Looking up the name…',
-  notFound: (name) => `The 2010 census does not publish ${name}: fewer than 20 people had it. Try another spelling.`,
+  notFound: (name) => `The 2022 census does not publish ${name}: few people have it. Try another spelling.`,
   failed: 'The name could not be loaded. Check your connection and try again.',
   retry: 'Try again',
-  before: 'to 1929',
-  decade: (year) => (year < 1930 ? 'to 1929' : `${year}s`),
-  bornIn: (year) => (year < 1930 ? 'born up to 1929' : `born in the ${year}s`),
-  people: (count, name) => `${count} people called ${name} in the 2010 census.`,
+  before: 'to 1939',
+  decade: (year) => (year < 1940 ? 'years to 1939' : `${year}s`),
+  bornIn: (year) => (year < 1940 ? 'born up to 1939' : year < 2020 ? `born in the ${year}s` : 'born from 2020 to 2022'),
+  people: (count, name) => `${count} people called ${name} in the 2022 census.`,
   peak: (decade, share) =>
     share ? `Its peak was the ${decade}: ${share} in every thousand births.` : `Its peak was the ${decade}.`,
   peakEarly: (share) =>
     share
-      ? `Its peak was among people born up to 1929: ${share} in every thousand.`
-      : 'Its peak was among people born up to 1929.',
+      ? `Its peak was among people born up to 1939: ${share} in every thousand.`
+      : 'Its peak was among people born up to 1939.',
+  rising: (share) => `Its peak is now: ${share || 'a few'} in every thousand born from 2020 to 2022.`,
+  strongestNow: (ids) => `Among young children, it is most common in ${inEnglish(ids)}.`,
   strongest: (ids) => `At that time it was most common in ${inEnglish(ids)}.`,
   start: (decade, ids) => `It took off in the ${decade}, strongest in ${inEnglish(ids)}.`,
   decades: 'Births by decade, whole country',
@@ -118,9 +134,20 @@ const en: typeof pt = {
   image: 'Download the picture',
   table: 'See the numbers of every state',
   state: 'State',
+  tookOff: (year) => `Took off in ${year}`,
+  tookOffText: (times) => `It became ${times} times as common as in the four years before.`,
+  worldCup: (year, name) =>
+    `In ${year}, a player called ${name} went to the World Cup with Brazil. It may be a coincidence.`,
+  telenovela: (title) => `The telenovela ${title} had a leading character with this name. It may be a coincidence.`,
+  curve: (from, to) => `Births by year, ${from} to ${to}`,
+  yearTitle: 'Names that took off in the year you were born',
+  yearLabel: 'Year',
+  yearText: 'How many times as common as in the four years before:',
+  yearNone: 'No name made a clear jump in that year. Try a year nearby.',
+  times: (times) => `${times}×`,
   leadTitle: 'Where names arrive first',
   leadText: (names) =>
-    `Rio de Janeiro picks up names about 2.6 years before the rest of the country. Rondônia, 4.6 years after. The map comes from ${names} names, and 4,749 others gave almost the same order.`,
+    `Rio de Janeiro picks up names about 2.6 years before the rest of the country. Rondônia, 4.6 years after. The map comes from ${names} names, and 4,749 others gave almost the same order. It uses the 2010 census.`,
   leadCapitals:
     'State capitals are ahead too: all 25 that could be measured pick up names before the rest of their state.',
   leadUnknown: 'The income of the state explains little of this order.',
@@ -132,7 +159,7 @@ const en: typeof pt = {
   leadHigh: '4.6 before',
   study: 'Read the study and get the data',
   source:
-    'Source: IBGE, 2010 census. Only first names, without accents. The state is where people lived in 2010, not where they were born, and people who had died are not counted.',
+    'Source: IBGE, 2022 census. Only first names, without accents. The state is where people lived in 2022, not where they were born, and people who had died are not counted. The year a name took off comes from the birth dates of 2.3 million candidates in elections (TSE), born from 1945 to 1995.',
   visits: 'This page counts visits with Google Analytics.',
   madeBy: 'Made by',
   mapLabel: (name, born) => `Map of Brazil: ${name}, ${born}`,
