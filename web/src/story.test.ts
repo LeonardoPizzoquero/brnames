@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { diverging, sequential } from './color.ts';
 import brazil from './generated/brazil.json';
+import { fitLettering } from './lettering.ts';
 import { formatShare, inPortuguese, texts } from './i18n.ts';
 import { readRoute, writeRoute } from './route.ts';
 import { tellStory } from './story.ts';
@@ -70,10 +71,13 @@ describe('texts', () => {
 });
 
 describe('route', () => {
-  it.each(['/', '/nome/gabriel', '/nome/gabriel?lang=en', '/?lang=en'])('%s survives a round trip', (path) => {
-    const url = new URL(path, 'https://example.com');
-    expect(writeRoute(readRoute(url))).toBe(path);
-  });
+  it.each(['/', '/nome/gabriel', '/nome/gabriel?lang=en', '/nome/jo%C3%A3o', '/?lang=en'])(
+    '%s survives a round trip',
+    (path) => {
+      const url = new URL(path, 'https://example.com');
+      expect(writeRoute(readRoute(url))).toBe(path);
+    },
+  );
 
   it.each(['/nome/', '/other/gabriel', '/nome/%E0%A4%A'])('%s has no name', (path) => {
     expect(readRoute(new URL(path, 'https://example.com')).name).toBe('');
@@ -89,4 +93,13 @@ describe('colours', () => {
   });
 
   it('accepts values out of range', () => expect(sequential(7)).toEqual(sequential(1)));
+});
+
+describe('fitLettering', () => {
+  it('uses the largest size for a short name', () => expect(fitLettering('ANA', 650, 98)).toBe(98));
+
+  it('makes a long name smaller, whatever its accents', () => {
+    expect(fitLettering('MAXIMILIANO', 650, 98)).toBeLessThan(80);
+    expect(fitLettering('CONCEIÇÃO', 650, 98)).toBe(fitLettering('CONCEICAO', 650, 98));
+  });
 });

@@ -68,14 +68,23 @@ button.quiet:hover {
   outline-offset: 2px;
 }
 
-/* The hull */
+/* The boat, on the river */
 .hull {
-  background: var(--hull);
+  --near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='60'%3E%3Cpath d='M0 59V34C14 20 30 24 38 30C46 10 74 8 86 26C98 16 118 18 126 30C140 14 168 6 184 26C196 18 212 22 220 32C232 12 262 10 276 28C290 18 306 22 314 30C328 20 350 22 360 34V59Z' fill='%2389b9a3'/%3E%3C/svg%3E");
+  --far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='70'%3E%3Cpath d='M0 69V40C30 26 60 34 84 30C116 14 150 24 176 34C206 20 240 16 270 30C300 22 330 34 356 32C390 12 430 18 456 34C480 28 505 32 520 40V69Z' fill='%23b9d6c9'/%3E%3C/svg%3E");
+  position: relative;
+  /* The river bank at dawn: near trees, far trees, sun, sky. The last row of each tree tile is empty, or its
+     colour shows as a line above the trees when the browser scales the page. */
+  background:
+    var(--near) repeat-x bottom 1.6rem left / 360px 60px,
+    var(--far) repeat-x bottom 2.7rem left 90px / 520px 70px,
+    radial-gradient(circle at 47% calc(100% - 7.2rem), #fff3d6 0 2.6rem, transparent 2.65rem),
+    linear-gradient(#cfe5ee, #e3eff0 55%, #fdeccf calc(100% - 3rem));
+  overflow: hidden;
 }
 
 .hull nav,
-.hull h1,
-.hull form {
+.scene {
   max-width: 78rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -110,75 +119,194 @@ button.quiet:hover {
   text-underline-offset: 0.35em;
 }
 
-.hull h1 {
-  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.25;
-  padding-top: clamp(0.4rem, 2vw, 1.5rem);
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
 }
 
-.hull form {
+.ask {
+  padding-bottom: 4.4rem;
+}
+
+.ask h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ask form {
+  margin-top: 1.2rem;
+}
+
+.ask label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.field {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 3.2rem;
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 1.25rem;
+  color: var(--night);
+  background: #fff;
+  border: 2px solid var(--deep);
+  border-radius: 0.3rem;
+}
+
+.field input::placeholder {
+  color: #60777f;
+}
+
+.field button {
+  min-height: 3.2rem;
+}
+
+.examples {
+  margin-top: 0.7rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1.25rem;
-  padding-bottom: 1.4rem;
+  gap: 0.2rem 0.9rem;
 }
 
-.hull label {
-  width: 100%;
-  color: var(--quiet);
-}
-
-.painted {
-  flex: 1 1 100%;
-  container-type: inline-size;
-  border-bottom: 2px solid var(--night);
-}
-
-.painted:focus-within {
-  border-bottom-color: var(--red);
-  box-shadow: 0 2px 0 var(--red);
-}
-
-.painted input {
-  --size: min(9.5rem, calc(118cqi / var(--letters)));
+.boat {
   display: block;
   width: 100%;
-  height: calc(var(--size) * 1.16);
-  padding: 0;
-  border: 0;
-  outline: 0;
+  margin-bottom: 0.9rem;
+}
+
+.lettering {
   font-family: 'Alfa Slab One', serif;
-  font-size: var(--size);
-  line-height: 1.16;
-  text-transform: uppercase;
-  color: transparent;
-  caret-color: var(--night);
-  background: linear-gradient(var(--red) 0 51%, var(--deep) 51% 100%) no-repeat;
-  background-clip: text;
-  -webkit-background-clip: text;
-  filter: drop-shadow(calc(var(--size) * 0.035) calc(var(--size) * 0.035) 0 var(--yellow));
 }
 
-.painted input::selection {
-  background: var(--yellow);
-  color: var(--night);
+@keyframes arrive {
+  from {
+    transform: translateX(-60vw);
+  }
 }
 
-/* Three painted stripes, then the waterline */
-.stripes {
-  height: 3.6rem;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cpath d='M0 9C20 9 25 2 45 2S75 9 120 9V16H0Z' fill='%23edf5f7'/%3E%3C/svg%3E")
-      repeat-x bottom / 120px 16px,
-    linear-gradient(
-      var(--red) 0 0.55rem,
-      transparent 0.55rem 0.85rem,
-      var(--yellow) 0.85rem 1.4rem,
-      transparent 1.4rem 1.7rem,
-      var(--deep) 1.7rem
-    );
+@keyframes float {
+  from {
+    transform: translateY(-2px) rotate(-0.35deg);
+  }
+
+  to {
+    transform: translateY(4px) rotate(0.35deg);
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-5deg);
+  }
+
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes wave-flag {
+  from {
+    transform: skewY(-4deg);
+  }
+
+  to {
+    transform: skewY(5deg);
+  }
+}
+
+@keyframes flow {
+  to {
+    transform: translateX(-90px);
+  }
+}
+
+.arrives {
+  animation: arrive 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.boat {
+  transform-origin: 50% 90%;
+  animation: float 3.4s ease-in-out infinite alternate;
+}
+
+.hammock {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: swing 2.3s ease-in-out infinite alternate;
+}
+
+.hammock:nth-of-type(even) {
+  animation-delay: -1.1s;
+}
+
+.flag {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: wave-flag 1.7s ease-in-out infinite alternate;
+}
+
+/* Two rows of waves, one on each side of the boat. Each is a wave longer than the page, and moves by one wave. */
+.water,
+.wake {
+  position: relative;
+  pointer-events: none;
+}
+
+.water::before,
+.wake::before {
+  content: '';
+  position: absolute;
+  inset: 0 -90px 0 0;
+  animation: flow 7s linear infinite;
+}
+
+.wake {
+  position: absolute;
+  inset: auto 0 1.1rem;
+  height: 2.6rem;
+}
+
+.wake::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='54'%3E%3Cpath d='M0 8C15 8 20 2 36 2S60 8 90 8V54H0Z' fill='%233f8199'/%3E%3C/svg%3E")
+    repeat-x top left 40px / 90px 54px;
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+.scene {
+  position: relative;
+}
+
+.water {
+  height: 3.4rem;
+  margin-top: -1.8rem;
+}
+
+.water::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='54'%3E%3Cpath d='M0 8C15 8 20 2 36 2S60 8 90 8V54H0Z' fill='%230b4a66'/%3E%3C/svg%3E")
+    repeat-x top / 90px 54px;
+}
+
+.water::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14'%3E%3Cpath d='M0 8C20 8 25 2 45 2S75 8 120 8V14H0Z' fill='%23edf5f7'/%3E%3C/svg%3E")
+    repeat-x bottom / 120px 14px;
 }
 
 /* Below the waterline */
@@ -202,6 +330,10 @@ footer {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   border-top: 2px solid #b9d0d7;
   padding-top: 2.5rem;
+}
+
+.lead-section:first-child {
+  border-top: 0;
 }
 
 figcaption {
@@ -448,6 +580,14 @@ footer p + p {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ask {
+    padding-bottom: 0;
+  }
+
   .bar-value {
     font-size: 0.72rem;
   }
@@ -468,5 +608,14 @@ footer p + p {
 @media (prefers-reduced-motion: reduce) {
   .map path[role='button'] {
     transition: none;
+  }
+
+  .arrives,
+  .boat,
+  .hammock,
+  .flag,
+  .water::before,
+  .wake::before {
+    animation: none;
   }
 }

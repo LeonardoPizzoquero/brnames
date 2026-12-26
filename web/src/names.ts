@@ -14,14 +14,25 @@ export const DECADES = [1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000] as
 const IBGE = 'https://servicodados.ibge.gov.br/api/v2/censos/nomes/';
 const AT_ONCE = 6;
 
-/** The first name as IBGE writes it: capitals, no accents. Empty when there is no letter. */
-export function normalizeName(text: string): string {
+const LONGEST = 24;
+
+/** The first name as people write it: `joão pedro` becomes `João`. Empty when there is no letter. */
+export function displayName(text: string): string {
   const [first = ''] = text.trim().split(/\s+/);
-  return first
+  const letters = first
+    .normalize('NFC')
+    .replace(/[^a-zA-ZÀ-ÖØ-öø-ÿ]/g, '')
+    .slice(0, LONGEST)
+    .toLowerCase();
+  return letters.charAt(0).toUpperCase() + letters.slice(1);
+}
+
+/** The first name as IBGE writes it: capitals, no accents. */
+export function normalizeName(text: string): string {
+  return displayName(text)
     .normalize('NFD')
     .replace(/[^a-zA-Z]/g, '')
-    .toUpperCase()
-    .slice(0, 24);
+    .toUpperCase();
 }
 
 interface IbgeAnswer {

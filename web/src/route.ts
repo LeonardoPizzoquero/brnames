@@ -1,7 +1,8 @@
-import { normalizeName } from './names.ts';
+import { displayName } from './names.ts';
 import type { Language } from './i18n.ts';
 
 export interface Route {
+  /** As people write it, with accents. Empty on the first page. */
   name: string;
   language: Language;
 }
@@ -11,7 +12,7 @@ export function readRoute(location: Pick<Location, 'pathname' | 'search'>): Rout
   const [, page, slug = ''] = location.pathname.split('/');
   let name = '';
   try {
-    if (page === 'nome') name = normalizeName(decodeURIComponent(slug));
+    if (page === 'nome') name = displayName(decodeURIComponent(slug));
   } catch {
     // A broken address has no name.
   }
@@ -19,6 +20,6 @@ export function readRoute(location: Pick<Location, 'pathname' | 'search'>): Rout
 }
 
 export function writeRoute({ name, language }: Route): string {
-  const path = name ? `/nome/${name.toLowerCase()}` : '/';
+  const path = name ? `/nome/${encodeURIComponent(name.toLowerCase())}` : '/';
   return language === 'en' ? `${path}?lang=en` : path;
 }
