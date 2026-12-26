@@ -55,6 +55,7 @@ export default function BirthYear({ t, addressOf, onChoose }: Props) {
           })}
         </ul>
       </div>
+      <p className="note">{t.yearLimit}</p>
     </section>
   );
 }

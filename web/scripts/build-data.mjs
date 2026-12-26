@@ -71,8 +71,8 @@ const popular = [...names]
 
 // Take-offs, each with its curve: people with the name in every 10,000 born in the year.
 const FIRST_SHOWN = 1945;
-const LAST_SHOWN = 1995;
-const years = lines(gunzipSync(readFileSync(new URL('data/years.csv.gz', root))).toString('utf8')).map((line) =>
+const LAST_SHOWN = 2002;
+const years = lines(gunzipSync(readFileSync(new URL('data/births.csv.gz', root))).toString('utf8')).map((line) =>
   line.split(','),
 );
 const from = years[0].indexOf(String(FIRST_SHOWN));

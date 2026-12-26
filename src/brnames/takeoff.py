@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import gzip
 import io
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,6 +17,8 @@ FIRST_YEAR, LAST_YEAR = 1941, 1998
 FIRST_EVENT, LAST_EVENT = 1945, 1994  # each year needs four years before it and one after
 BEFORE = 4
 WINDOW = 2
+# The study stops in 1994. The site goes on with later births, which are fewer: few people run for office so young.
+LAST_EVENT_SHOWN = 2001
 LEAST_PEOPLE = 40
 LEAST_IN_JUMP = 8
 HALF = 0.5  # people added to a count, so that zero has a logarithm
@@ -29,7 +31,7 @@ CLEAR_PEOPLE = 15
 
 @dataclass(frozen=True)
 class YearTable:
-    """`counts[name]`: people born in each year from FIRST_YEAR to LAST_YEAR; `everyone`: with any name."""
+    """`counts[name]`: people born in each year from FIRST_YEAR on; `everyone`: with any name."""
 
     counts: Mapping[str, Floats]
     everyone: Floats
@@ -44,7 +46,7 @@ class YearTable:
     def save(self, path: Path) -> None:
         text = io.StringIO()
         writer = csv.writer(text, lineterminator="\n")
-        writer.writerow(["name", *range(FIRST_YEAR, LAST_YEAR + 1)])
+        writer.writerow(["name", *range(FIRST_YEAR, FIRST_YEAR + len(self.everyone))])
         for name, row in [("*", self.everyone), *sorted(self.counts.items())]:
             writer.writerow([name, *row.astype(int).tolist()])
         with path.open("wb") as raw, gzip.GzipFile("", "wb", fileobj=raw, mtime=0) as packed:
@@ -66,11 +68,9 @@ class Jump:
         return self.score >= CLEAR_SCORE and self.ratio >= CLEAR_RATIO and self.people >= CLEAR_PEOPLE
 
 
-def largest_jump(table: YearTable, name: str) -> Jump | None:
-    """The year in which the name rose most against its four years before."""
+def _jumps(table: YearTable, name: str, last_event: int) -> Iterator[Jump]:
     row, everyone = table.counts[name], table.everyone
-    best: Jump | None = None
-    for year in range(FIRST_EVENT, LAST_EVENT + 1):
+    for year in range(FIRST_EVENT, last_event + 1):
         i = year - FIRST_YEAR
         people = row[i : i + WINDOW].sum()
         if people < LEAST_IN_JUMP:
@@ -78,9 +78,18 @@ def largest_jump(table: YearTable, name: str) -> Jump | None:
         share_before = (row[i - BEFORE : i].sum() + HALF) / everyone[i - BEFORE : i].sum()
         expected = share_before * everyone[i : i + WINDOW].sum()
         score = (people - expected) / np.sqrt(expected)
-        if best is None or score > best.score:
-            best = Jump(name, year, float(score), float(people / expected), int(people))
-    return best
+        yield Jump(name, year, float(score), float(people / expected), int(people))
+
+
+def largest_jump(table: YearTable, name: str) -> Jump | None:
+    """The year of the study in which the name rose most against its four years before."""
+    return max(_jumps(table, name, LAST_EVENT), key=lambda jump: jump.score, default=None)
+
+
+def clear_jump(table: YearTable, name: str) -> Jump | None:
+    """The largest take-off that is clear enough for the site, if any."""
+    clear = (jump for jump in _jumps(table, name, LAST_EVENT_SHOWN) if jump.is_clear)
+    return max(clear, key=lambda jump: jump.score, default=None)
 
 
 def acceleration(table: YearTable, name: str, year: int) -> float | None:

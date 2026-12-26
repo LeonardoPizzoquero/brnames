@@ -58,9 +58,11 @@ study was written and tested on the 2010 census.
 | `data/country_2022.csv.gz`, `data/totals_2022.csv` | the same names in the whole country |
 | `data/people_2022.csv` | everyone by state and decade of birth, 2022 census |
 | `data/names.csv.gz`, `data/country.csv.gz` | 5,093 names, 2010 census |
-| `data/years.csv.gz` | 3,522 names by year of birth, among candidates in elections |
-| `data/takeoffs.csv` | the 294 clear take-offs, with the event that coincides, if any |
+| `data/years.csv.gz` | 3,522 names by year of birth, among candidates in elections from 2000 to 2024, as in the study |
+| `data/births.csv.gz` | the same with the 2026 elections and births up to 2002, for the site |
+| `data/takeoffs.csv` | the 365 clear take-offs from 1945 to 2001, with the event that coincides, if any |
 | `data/events.json` | characters of 181 telenovelas and 12 World Cup squads |
+| `data/events_recent.json` | the same from 1995 to 2001, for the site |
 | `data/spellings.csv` | the usual accents of 805 names |
 | `data/cities.csv.gz`, `data/cities.csv` | the 344 study names in 154 cities, and the cities |
 | `data/states.csv` | states: capital, income per person in 1991, people by decade of birth |
