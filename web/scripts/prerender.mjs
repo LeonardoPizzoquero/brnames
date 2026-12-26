@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const SITE = 'https://brnames.leonardopizzoquero.dev';
 const dist = new URL('../dist/', import.meta.url);
 const popular = JSON.parse(readFileSync(new URL('../src/generated/popular.json', import.meta.url), 'utf8'));
+const spellings = JSON.parse(readFileSync(new URL('../src/generated/spellings.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('index.html', dist), 'utf8');
 
 function replaceOnce(text, from, to) {
@@ -14,8 +15,9 @@ function replaceOnce(text, from, to) {
 mkdirSync(new URL('nome/', dist), { recursive: true });
 for (const name of popular) {
   const slug = name.toLowerCase();
-  const title = `O nome ${name[0]}${slug.slice(1)} no mapa do Brasil`;
-  const description = `Em que estados e em que décadas o nome ${name[0]}${slug.slice(1)} foi mais comum no Brasil. Dados do IBGE.`;
+  const written = spellings[name] ?? name[0] + slug.slice(1);
+  const title = `O nome ${written} no mapa do Brasil`;
+  const description = `Em que estados e em que décadas o nome ${written} foi mais comum no Brasil. Dados do IBGE.`;
   let page = template;
   page = replaceOnce(page, '<title>O mapa do seu nome no Brasil</title>', `<title>${title}</title>`);
   page = replaceOnce(page, '<h1>O mapa do seu nome no Brasil</h1>', `<h1>${title}</h1>`);
