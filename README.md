@@ -5,7 +5,7 @@ names first.
 
 [**Open the map**](https://brnames.leonardopizzoquero.dev) · [Português](README.pt-BR.md)
 
-[![The painted name GABRIEL next to a map of Brazil](web/public/card.png)](https://brnames.leonardopizzoquero.dev)
+[![An Amazon boat with "your name" painted on its hull, on a river at dawn](web/public/card.png)](https://brnames.leonardopizzoquero.dev)
 
 ## What the study found
 

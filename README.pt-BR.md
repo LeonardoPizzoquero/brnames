@@ -5,7 +5,7 @@ que adotam os nomes primeiro.
 
 [**Abrir o mapa**](https://brnames.leonardopizzoquero.dev) · [English](README.md)
 
-[![O nome GABRIEL pintado ao lado do mapa do Brasil](web/public/card.png)](https://brnames.leonardopizzoquero.dev)
+[![Um barco da Amazônia com "seu nome" pintado no casco, em um rio ao amanhecer](web/public/card.png)](https://brnames.leonardopizzoquero.dev)
 
 ## O que a pesquisa encontrou
 
