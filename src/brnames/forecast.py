@@ -70,7 +70,9 @@ def forecast_gain(
 
     def errors(columns: list[int]) -> Floats:
         x = features[train][:, columns]
-        weights = np.linalg.solve(x.T @ x + RIDGE * np.eye(len(columns)), x.T @ targets[train])
+        # Ridge as extra rows. The normal equations (x.T @ x) crash NumPy on some Windows machines.
+        rows = np.vstack([x, np.sqrt(RIDGE) * np.eye(len(columns))])
+        weights = np.linalg.lstsq(rows, np.append(targets[train], np.zeros(len(columns))), rcond=None)[0]
         missed: Floats = np.abs(features[test][:, columns] @ weights - targets[test])
         return missed
 
