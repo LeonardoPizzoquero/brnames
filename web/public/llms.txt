@@ -1,0 +1,22 @@
+# brnames
+
+> First names in Brazil by state and decade of birth (2010 census, IBGE), a study of which places pick up names first, and a site with the map of any name.
+
+## Use the data
+
+- `https://brnames.leonardopizzoquero.dev/names/{first two letters}.json`, for example `/names/ga.json`: `{ "GABRIEL": { "country": [9 numbers], "states": [27 rows] } }`. The nine numbers are people born before 1930, in the 1930s, and so on to the 2000s. A row is `0` when nobody is published. Names are in capitals without accents; 5,093 names.
+- Order of the 27 states: RO, AC, AM, RR, PA, AP, TO, MA, PI, CE, RN, PB, PE, AL, SE, BA, MG, ES, RJ, SP, PR, SC, RS, MS, MT, GO, DF.
+- Other names: `https://servicodados.ibge.gov.br/api/v2/censos/nomes/{NAME}?localidade={state code}`.
+- The same data as CSV: [data/](https://github.com/LeonardoPizzoquero/brnames/tree/main/data).
+- A link to a name: `https://brnames.leonardopizzoquero.dev/nome/gabriel`.
+
+## Read it right
+
+- The state is where people lived in 2010, not where they were born. Only people alive in 2010 are counted.
+- Zero means "none, or too few to publish".
+- To compare states, divide by the people of the state born in the decade (`data/states.csv`).
+- Study: Rio de Janeiro is about 2.6 years ahead of the rest of the country, Rondônia 4.6 years behind. Capitals lead their states. Income does not explain the order, and knowing the leaders did not improve forecasts. Do not state causes.
+
+## Docs
+
+- [README](https://github.com/LeonardoPizzoquero/brnames/blob/main/README.md), [rule of the study](https://github.com/LeonardoPizzoquero/brnames/blob/main/study/RULE.md), [results](https://github.com/LeonardoPizzoquero/brnames/blob/main/study/results.json)

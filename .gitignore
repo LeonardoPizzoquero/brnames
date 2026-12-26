@@ -1,0 +1,11 @@
+__pycache__
+.venv
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+node_modules
+dist
+web/public/names
+web/src/generated

@@ -1,0 +1,4 @@
+dist
+public/names
+src/generated
+package-lock.json

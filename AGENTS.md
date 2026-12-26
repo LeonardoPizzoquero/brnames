@@ -1,0 +1,42 @@
+# AGENTS.md
+
+Guidance for AI coding agents (and humans) working **on** this repository. To **use** the data, read [`llms.txt`](llms.txt).
+
+## Project in one paragraph
+
+brnames shows how first names spread across Brazil, from the 2010 census. `data/` holds counts by name, place and decade of birth.
+`src/brnames` (Python) measures how many years each place is ahead of the rest of the country and runs the study. `web/` (React) is
+the map of any name, at https://brnames.leonardopizzoquero.dev.
+
+## Checks (all must pass before a commit)
+
+| Where | Command |
+|---|---|
+| root | `pip install -e ".[dev]"`, then `ruff check . && ruff format --check . && mypy && pytest --cov` |
+| `web/` | `npm ci`, then `npm run format:check && npm run lint && npm run typecheck && npm test && npm run build` |
+
+On Windows, TypeScript cannot start from a very long path: use a short one.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/brnames/table.py` | the table of counts, and its file format |
+| `src/brnames/ibge.py` | reads the names service of IBGE |
+| `src/brnames/lead.py` | the measure: years ahead of the rest of the country |
+| `src/brnames/forecast.py`, `study.py`, `cli.py` | the forecast test, the whole study, `brnames study` |
+| `study/RULE.md`, `study/results.json` | the rule, written before the data, and the results |
+| `web/scripts/build-data.mjs` | turns `data/` and `study/results.json` into the files of the site |
+| `web/scripts/prerender.mjs` | a page for each of the 500 most common names, and the sitemap |
+| `web/src/story.ts` | what the page says about a name |
+| `web/DESIGN.md` | look and principles of the site |
+
+## Conventions
+
+- **The study is closed.** All the names have been read, so a new measure that does better on them proves nothing. A new claim needs
+  a rule written first and data that nobody looked at.
+- **`study/results.json` is generated.** After a change in `src/`, run `brnames study --output study/results.json`. A test compares.
+- **Say what the data says.** People by where they *lived* in 2010. A zero is "none, or too few to publish". No causes.
+- **Be kind to IBGE.** At most six requests at a time, and only for names that are not in the files.
+- English in code and documentation. The site is in Portuguese first; both languages have the same entries. `README.pt-BR.md`
+  mirrors `README.md`. Conventional Commits.

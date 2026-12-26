@@ -1,0 +1,136 @@
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+
+import { texts } from './i18n.ts';
+import LeadMap from './LeadMap.tsx';
+import { loadCounts, normalizeName, type Counts } from './names.ts';
+import NameResult from './NameResult.tsx';
+import { readRoute, writeRoute, type Route } from './route.ts';
+
+const EXAMPLE = 'GABRIEL';
+
+/** What came back for one request. `request` tells an old answer from the current one. */
+type Answer = { request: string } & ({ status: 'missing' | 'failed' } | { status: 'ready'; counts: Counts });
+
+export default function App() {
+  const [route, setRoute] = useState<Route>(() => readRoute(location));
+  const [attempt, setAttempt] = useState(0);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const name = route.name || EXAMPLE;
+  const [typed, setTyped] = useState(name);
+  const field = useRef<HTMLInputElement>(null);
+  const t = texts[route.language];
+  const request = `${name} ${attempt}`;
+  const state = answer?.request === request ? answer : null;
+
+  const enter = useCallback((next: Route) => {
+    setRoute(next);
+    setTyped(next.name || EXAMPLE);
+  }, []);
+  const go = (next: Route) => {
+    history.pushState(null, '', writeRoute(next));
+    enter(next);
+  };
+
+  useEffect(() => {
+    const back = () => enter(readRoute(location));
+    addEventListener('popstate', back);
+    return () => removeEventListener('popstate', back);
+  }, [enter]);
+
+  useEffect(() => {
+    const stop = new AbortController();
+    loadCounts(name, stop.signal).then(
+      (counts) => {
+        if (!stop.signal.aborted)
+          setAnswer(counts ? { request, status: 'ready', counts } : { request, status: 'missing' });
+      },
+      () => {
+        if (!stop.signal.aborted) setAnswer({ request, status: 'failed' });
+      },
+    );
+    return () => stop.abort();
+  }, [name, request]);
+
+  useEffect(() => {
+    document.documentElement.lang = t.locale;
+    document.title = t.title(route.name);
+  }, [t, route.name]);
+
+  const letters = Math.max(typed.length, 4);
+  return (
+    <>
+      <header className="hull">
+        <nav>
+          <a className="wordmark" href="/">
+            brnames
+          </a>
+          <span className="languages">
+            {(['pt', 'en'] as const).map((language) => (
+              <button
+                key={language}
+                type="button"
+                aria-pressed={language === route.language}
+                onClick={() => go({ ...route, language })}
+              >
+                {language === 'pt' ? 'Português' : 'English'}
+              </button>
+            ))}
+          </span>
+        </nav>
+        <h1>{t.title(route.name)}</h1>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const wanted = normalizeName(typed);
+            if (wanted) go({ ...route, name: wanted });
+            field.current?.blur();
+          }}
+        >
+          <label htmlFor="name">{t.question}</label>
+          <div className="painted">
+            <input
+              id="name"
+              ref={field}
+              style={{ '--letters': letters } as CSSProperties}
+              value={typed}
+              onChange={(event) => setTyped(event.target.value.toUpperCase())}
+              onFocus={(event) => event.target.select()}
+              maxLength={24}
+              autoComplete="given-name"
+              autoCapitalize="characters"
+              spellCheck={false}
+              enterKeyHint="search"
+            />
+          </div>
+          <button type="submit">{t.show}</button>
+        </form>
+        <div className="stripes" aria-hidden="true" />
+      </header>
+      <main>
+        {state?.status === 'ready' ? (
+          <NameResult key={name} name={name} counts={state.counts} t={t} />
+        ) : (
+          <div className="notice" role="status">
+            {!state && <p>{t.loading}</p>}
+            {state?.status === 'missing' && <p>{t.notFound(name)}</p>}
+            {state?.status === 'failed' && (
+              <>
+                <p>{t.failed}</p>
+                <button type="button" onClick={() => setAttempt(attempt + 1)}>
+                  {t.retry}
+                </button>
+              </>
+            )}
+          </div>
+        )}
+        <LeadMap t={t} />
+      </main>
+      <footer>
+        <p>{t.source}</p>
+        <p>
+          {t.visits} {t.madeBy} <a href="https://www.leonardopizzoquero.dev">Leonardo Pizzoquero</a>.
+        </p>
+      </footer>
+    </>
+  );
+}

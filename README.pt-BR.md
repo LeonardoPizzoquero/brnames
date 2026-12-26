@@ -1,0 +1,85 @@
+# brnames
+
+**Como os nomes viajaram pelo Brasil.** O mapa de qualquer nome por estado e década de nascimento, e uma pesquisa sobre os lugares
+que adotam os nomes primeiro.
+
+[**Abrir o mapa**](https://brnames.leonardopizzoquero.dev) · [English](README.md)
+
+[![O nome GABRIEL pintado ao lado do mapa do Brasil](web/public/card.png)](https://brnames.leonardopizzoquero.dev)
+
+## O que a pesquisa encontrou
+
+O Rio de Janeiro adota os nomes cerca de 2,6 anos antes do resto do país, e Rondônia, 4,6 anos depois. A regra foi
+[escrita antes de os dados serem baixados](study/RULE.md), e os 216 nomes que decidiram foram abertos uma única vez.
+
+| Hipótese | Resultado | |
+|---|---|---|
+| A ordem dos estados existe | **confirmada** | correlação de ordem de 0,91 com os nomes usados para criar a medida e de 0,89 com outros 4.749 |
+| As capitais adotam os nomes antes do resto do estado | **confirmada** | 25 das 25 que deu para medir |
+| Os estados mais ricos adotam antes | não confirmada | correlação de ordem de 0,32; o mínimo era 0,50 |
+| Saber quem são os pioneiros melhora a previsão nos outros | não confirmada | erro 1,8% menor, com intervalo de 95% de −4,6% a 7,9% |
+
+Anos à frente do resto do país (nomes fechados):
+
+| Primeiros | | Últimos | |
+|---|---|---|---|
+| Rio de Janeiro | +2,6 | Rondônia | −4,6 |
+| Distrito Federal | +2,0 | Mato Grosso | −3,5 |
+| São Paulo | +0,8 | Tocantins | −3,2 |
+| Minas Gerais | +0,5 | Acre | −3,1 |
+| Espírito Santo | +0,5 | Piauí | −2,7 |
+
+Todos os estados e 154 cidades estão em [`study/results.json`](study/results.json).
+
+### Limites
+
+- O Censo diz onde a pessoa **morava em 2010**, não onde nasceu. A migração embaralha a ordem.
+- Só entra quem estava vivo em 2010, então as décadas mais antigas têm menos gente.
+- O IBGE esconde contagens pequenas e publica décadas, não anos. O número de anos é uma estimativa feita a partir das décadas.
+- A pesquisa descreve uma ordem. Não diz por que ela existe, nem que um estado copia o outro.
+
+## Os dados
+
+Contagens por primeiro nome e década de nascimento, sem acentos, do [serviço de nomes](https://servicodados.ibge.gov.br/api/docs/nomes?versao=2)
+aberto do IBGE.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `data/names.csv.gz` | 5.093 nomes por estado |
+| `data/country.csv.gz` | os mesmos nomes no país inteiro |
+| `data/cities.csv.gz`, `data/cities.csv` | os 344 nomes da pesquisa em 154 cidades, e as cidades |
+| `data/states.csv` | estados: capital, renda por pessoa em 1991, pessoas por década de nascimento |
+| `data/study_names.csv` | os nomes da pesquisa, o grupo e o sexo |
+| `data/states.geojson` | contorno dos estados |
+
+Uma linha ausente quer dizer "ninguém, ou poucos para divulgar".
+
+```python
+from pathlib import Path
+from brnames import NameTable
+
+table = NameTable.load(Path("data/names.csv.gz"))
+rio = table.places.index("RJ")
+print(table.counts[table.names.index("GABRIEL"), rio])  # pessoas por década de nascimento
+```
+
+## Repetir as contas
+
+```bash
+pip install -e .
+brnames study                     # todos os números acima, em cerca de meio minuto
+```
+
+O site está em [`web/`](web): `npm install && npm run dev`. Ele lê 5.093 nomes dos próprios arquivos e pergunta os outros ao IBGE.
+
+## Fontes e créditos
+
+Contagens, população e contornos: IBGE, Censo 2010. Renda: Atlas do Desenvolvimento Humano, pelo Ipeadata, com peso pela população
+de cada cidade em 1991. A lista de nomes a consultar veio do conjunto
+[genero-nomes](https://brasil.io/dataset/genero-nomes/nomes/) do Brasil.IO.
+
+Para os Estados Unidos, veja [a pesquisa de nomes de bebês entre estados](https://pmc.ncbi.nlm.nih.gov/articles/PMC4491744).
+
+## Licença
+
+MIT para o código. Os dados pertencem às suas fontes.
