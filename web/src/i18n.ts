@@ -68,11 +68,26 @@ const pt = {
   telenovela: (title: string) =>
     `A novela ${title} tinha esse nome entre os personagens principais. Pode ser coincidência.`,
   curve: (from: number, to: number) => `Nascidos por ano, de ${from} a ${to}`,
-  yearTitle: 'Nomes que explodiram no ano em que você nasceu',
+  boomed: (decade: string) => `Explodiu nos ${decade}`,
+  boomedText: (times: string) => `Ficou ${times} vezes mais comum que na década anterior.`,
+  bestPlace: (year: number, place: number, girls: boolean) =>
+    `Em ${year}, foi o ${place === 1 ? '' : `${place}º `}nome de ${girls ? 'menina' : 'menino'} mais registrado nos cartórios.`,
+  yearTitle: 'Os nomes do ano em que você nasceu',
   yearLabel: 'Ano',
-  yearText: 'Quantas vezes o nome ficou mais comum que nos quatro anos anteriores:',
+  yearText: 'Explodiram nesse ano. Quantas vezes o nome ficou mais comum que nos quatro anos anteriores:',
   yearNone: 'Nenhum nome deu um salto claro nesse ano. Tente um ano vizinho.',
-  yearLimit: 'Os anos vêm de candidatos a eleições. Entre os nascidos depois de 2001, ainda há poucos.',
+  decadeText: (decade: string) =>
+    `Explodiram nos ${decade}. Quantas vezes o nome ficou mais comum que na década anterior, já que o Censo só separa por década:`,
+  registered: (year: number) => `Os nomes mais registrados nos cartórios em ${year}:`,
+  registeredNote: (year: number): string =>
+    year === 2017
+      ? 'Lista da Arpen-Brasil com cartórios de 16 estados. Nomes compostos contam à parte.'
+      : year === 2019
+        ? 'Lista da Arpen-Brasil. Os números de 2019 destoam dos outros anos. Nomes compostos contam à parte.'
+        : 'Lista da Arpen-Brasil, até dezembro. Nomes compostos contam à parte.',
+  girls: 'Meninas',
+  boys: 'Meninos',
+  newName: 'novo na lista',
   times: (times: string) => `${times}×`,
   leadTitle: 'Onde os nomes chegam primeiro',
   leadText: (names: number) =>
@@ -88,7 +103,7 @@ const pt = {
   leadHigh: '4,6 antes',
   study: 'Ler a pesquisa e baixar os dados',
   source:
-    'Fonte: IBGE, Censo 2022. Conta só o primeiro nome, sem acento. O estado é onde a pessoa morava em 2022, não onde nasceu, e quem já tinha morrido não aparece. O ano em que um nome explodiu vem da data de nascimento de 2,3 milhões de candidatos a eleições (TSE), nascidos de 1945 a 2002.',
+    'Fonte: IBGE, Censo 2022. Conta só o primeiro nome, sem acento. O estado é onde a pessoa morava em 2022, não onde nasceu, e quem já tinha morrido não aparece. O ano em que um nome explodiu vem da data de nascimento de 2,3 milhões de candidatos a eleições (TSE), nascidos de 1945 a 2002. De 2002 em diante, os saltos são por década, pelo Censo, e os mais registrados desde 2017 vêm da Arpen-Brasil, que reúne os cartórios.',
   visits: 'Esta página conta visitas com o Google Analytics.',
   madeBy: 'Feito por',
   mapLabel: (name: string, born: string) => `Mapa do Brasil: ${name}, ${born}`,
@@ -141,11 +156,26 @@ const en: typeof pt = {
     `In ${year}, a player called ${name} went to the World Cup with Brazil. It may be a coincidence.`,
   telenovela: (title) => `The telenovela ${title} had a leading character with this name. It may be a coincidence.`,
   curve: (from, to) => `Births by year, ${from} to ${to}`,
-  yearTitle: 'Names that took off in the year you were born',
+  boomed: (decade) => `Took off in the ${decade}`,
+  boomedText: (times) => `It became ${times} times as common as in the decade before.`,
+  bestPlace: (year, place, girls) =>
+    `In ${year} it was ${place === 1 ? 'the name most given' : `number ${place} among the names given`} to baby ${girls ? 'girls' : 'boys'}.`,
+  yearTitle: 'The names of the year you were born',
   yearLabel: 'Year',
-  yearText: 'How many times as common as in the four years before:',
+  yearText: 'They took off that year. How many times as common as in the four years before:',
   yearNone: 'No name made a clear jump in that year. Try a year nearby.',
-  yearLimit: 'The years come from candidates in elections. Few of those born after 2001 have run yet.',
+  decadeText: (decade) =>
+    `They took off in the ${decade}. How many times as common as in the decade before, since the census only tells decades apart:`,
+  registered: (year) => `The names most registered in ${year}:`,
+  registeredNote: (year) =>
+    year === 2017
+      ? 'List by Arpen-Brasil, with the civil registries of 16 states. Compound names count apart.'
+      : year === 2019
+        ? 'List by Arpen-Brasil. The numbers of 2019 do not match the other years. Compound names count apart.'
+        : 'List by Arpen-Brasil, up to December. Compound names count apart.',
+  girls: 'Girls',
+  boys: 'Boys',
+  newName: 'new on the list',
   times: (times) => `${times}×`,
   leadTitle: 'Where names arrive first',
   leadText: (names) =>
@@ -161,7 +191,7 @@ const en: typeof pt = {
   leadHigh: '4.6 before',
   study: 'Read the study and get the data',
   source:
-    'Source: IBGE, 2022 census. Only first names, without accents. The state is where people lived in 2022, not where they were born, and people who had died are not counted. The year a name took off comes from the birth dates of 2.3 million candidates in elections (TSE), born from 1945 to 2002.',
+    'Source: IBGE, 2022 census. Only first names, without accents. The state is where people lived in 2022, not where they were born, and people who had died are not counted. The year a name took off comes from the birth dates of 2.3 million candidates in elections (TSE), born from 1945 to 2002. From 2002 on, take-offs are by decade, from the census, and the names most registered since 2017 come from Arpen-Brasil, the association of civil registries.',
   visits: 'This page counts visits with Google Analytics.',
   madeBy: 'Made by',
   mapLabel: (name, born) => `Map of Brazil: ${name}, ${born}`,

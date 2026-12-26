@@ -63,6 +63,7 @@ study was written and tested on the 2010 census.
 | `data/takeoffs.csv` | the 365 clear take-offs from 1945 to 2001, with the event that coincides, if any |
 | `data/events.json` | characters of 181 telenovelas and 12 World Cup squads |
 | `data/events_recent.json` | the same from 1995 to 2001, for the site |
+| `data/registry.json` | the ten names most registered for girls and boys, each year from 2017 to 2026, by Arpen-Brasil, with the article of each year |
 | `data/spellings.csv` | the usual accents of 805 names |
 | `data/cities.csv.gz`, `data/cities.csv` | the 344 study names in 154 cities, and the cities |
 | `data/states.csv` | states: capital, income per person in 1991, people by decade of birth |

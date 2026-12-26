@@ -1,0 +1,285 @@
+{
+  "source": "Rankings that Arpen-Brasil, the association of civil registries, gave to the press each December. Counts stop some days before the end of the year. Compound names are counted apart. 2017 covers 16 states. The counts of 2019 do not agree with those of the years around it. The article of 2022 prints Maria Alice twice; the second one, with 11,839, is Maria Cecília.",
+  "years": [
+    {
+      "year": 2017,
+      "source": "https://cnbsp.org.br/2018/01/02/cartorios-divulgam-os-nomes-mais-registrados-no-brasil-em-2017/",
+      "girls": [
+        ["Alice", 18508],
+        ["Valentina", 13193],
+        ["Helena", 12615],
+        ["Laura", 12594],
+        ["Sophia", 12449],
+        ["Maria Eduarda", 9922],
+        ["Lorena", 9202],
+        ["Júlia", 9122],
+        ["Heloísa", 8639],
+        ["Lívia", 8019]
+      ],
+      "boys": [
+        ["Miguel", 25710],
+        ["Arthur", 21161],
+        ["Davi", 15372],
+        ["Heitor", 13718],
+        ["Gabriel", 12636],
+        ["Bernardo", 12529],
+        ["Lorenzo", 11098],
+        ["João Miguel", 10343],
+        ["Enzo Gabriel", 10195],
+        ["Pedro Henrique", 9237]
+      ]
+    },
+    {
+      "year": 2018,
+      "source": "https://cnbsp.org.br/2018/12/28/estado-de-s-paulo-enzo-gabriel-e-o-nome-mais-registrado-em-recem-nascidos-no-brasil-em-2018/",
+      "girls": [
+        ["Maria Eduarda", 15760],
+        ["Maria Clara", 14170],
+        ["Alice", 12482],
+        ["Ana Clara", 11059],
+        ["Helena", 10573],
+        ["Valentina", 10325],
+        ["Maria Luiza", 9353],
+        ["Laura", 9252],
+        ["Maria Alice", 8782],
+        ["Maria Cecília", 7719]
+      ],
+      "boys": [
+        ["Enzo Gabriel", 18156],
+        ["Miguel", 17699],
+        ["Arthur", 17119],
+        ["João Miguel", 16049],
+        ["Heitor", 14025],
+        ["Pedro Henrique", 13672],
+        ["Davi", 10206],
+        ["Bernardo", 9914],
+        ["João Pedro", 9519],
+        ["Gabriel", 9452]
+      ]
+    },
+    {
+      "year": 2019,
+      "source": "https://cnbsp.org.br/2019/12/27/g1-enzo-gabriel-e-joao-miguel-sao-os-nomes-mais-registrados-no-brasil-em-2019/",
+      "girls": [
+        ["Maria Eduarda", 12063],
+        ["Maria Clara", 10751],
+        ["Maria Cecília", 9570],
+        ["Maria Júlia", 9448],
+        ["Maria Luiza", 9132],
+        ["Ana Clara", 8452],
+        ["Maria Alice", 8388],
+        ["Ana Júlia", 8232],
+        ["Helena", 7765],
+        ["Alice", 6660]
+      ],
+      "boys": [
+        ["Enzo Gabriel", 16672],
+        ["João Miguel", 15082],
+        ["Pedro Henrique", 11103],
+        ["Miguel", 9436],
+        ["Arthur", 8525],
+        ["João Pedro", 8372],
+        ["Heitor", 6829],
+        ["João Lucas", 6557],
+        ["Davi Lucas", 6543],
+        ["Davi Lucca", 6010]
+      ]
+    },
+    {
+      "year": 2020,
+      "source": "https://www.correio24horas.com.br/brasil/fim-da-era-enzo-gabriel-veja-os-50-nomes-mais-registrados-em-2020-1220",
+      "girls": [
+        ["Helena", 22166],
+        ["Alice", 20118],
+        ["Laura", 17572],
+        ["Valentina", 12653],
+        ["Heloísa", 12077],
+        ["Maria Clara", 10121],
+        ["Sophia", 10044],
+        ["Maria Júlia", 10023],
+        ["Maria Eduarda", 9856],
+        ["Lorena", 9414]
+      ],
+      "boys": [
+        ["Miguel", 27371],
+        ["Arthur", 26459],
+        ["Heitor", 23322],
+        ["Theo", 18674],
+        ["Davi", 18623],
+        ["Gabriel", 17096],
+        ["Gael", 16667],
+        ["Bernardo", 16558],
+        ["Samuel", 14069],
+        ["João Miguel", 12746]
+      ]
+    },
+    {
+      "year": 2021,
+      "source": "https://www.rotajuridica.com.br/?p=108653",
+      "girls": [
+        ["Helena", 21890],
+        ["Alice", 20381],
+        ["Laura", 18448],
+        ["Maria Alice", 14677],
+        ["Valentina", 11643],
+        ["Heloísa", 11355],
+        ["Maria Clara", 10980],
+        ["Maria Cecília", 10850],
+        ["Maria Júlia", 10235],
+        ["Sophia", 10163]
+      ],
+      "boys": [
+        ["Miguel", 28301],
+        ["Arthur", 26655],
+        ["Gael", 23973],
+        ["Heitor", 22368],
+        ["Theo", 19853],
+        ["Davi", 18304],
+        ["Gabriel", 17159],
+        ["Bernardo", 15935],
+        ["Samuel", 15563],
+        ["João Miguel", 13254]
+      ]
+    },
+    {
+      "year": 2022,
+      "source": "https://www.correiobraziliense.com.br/brasil/2022/12/5060396-miguel-e-maria-alice-confira-os-nomes-mais-escolhidos-no-brasil-em-2022.html",
+      "girls": [
+        ["Maria Alice", 24019],
+        ["Helena", 22202],
+        ["Alice", 20391],
+        ["Laura", 17011],
+        ["Maria Cecília", 11839],
+        ["Cecília", 11494],
+        ["Maitê", 11183],
+        ["Maria Clara", 10781],
+        ["Heloísa", 10712],
+        ["Valentina", 9987]
+      ],
+      "boys": [
+        ["Miguel", 26941],
+        ["Gael", 25252],
+        ["Arthur", 23440],
+        ["Heitor", 20694],
+        ["Theo", 19207],
+        ["Davi", 16858],
+        ["Samuel", 15791],
+        ["Bernardo", 15659],
+        ["Gabriel", 14762],
+        ["Ravi", 14486]
+      ]
+    },
+    {
+      "year": 2023,
+      "source": "https://sbtnews.sbt.com.br/noticia/brasil/nomes-mais-registrados-miguel-helena-e-gael-lideram-lista-em-2023-veja-ranking",
+      "girls": [
+        ["Helena", 23132],
+        ["Maria Alice", 19270],
+        ["Alice", 17605],
+        ["Laura", 16823],
+        ["Cecília", 15072],
+        ["Maria Cecília", 14186],
+        ["Maitê", 13756],
+        ["Heloísa", 10297],
+        ["Maria Clara", 10127],
+        ["Antonella", 10013]
+      ],
+      "boys": [
+        ["Miguel", 25216],
+        ["Gael", 22478],
+        ["Theo", 19864],
+        ["Arthur", 19838],
+        ["Heitor", 19744],
+        ["Davi", 17067],
+        ["Ravi", 16369],
+        ["Samuel", 15415],
+        ["Bernardo", 15402],
+        ["Noah", 14673]
+      ]
+    },
+    {
+      "year": 2024,
+      "source": "https://diariodopara.com.br/noticias/brasil/saiba-quais-os-nomes-mais-registrados-no-brasil-em-2024/",
+      "girls": [
+        ["Helena", 22533],
+        ["Cecília", 17416],
+        ["Maitê", 16197],
+        ["Alice", 14518],
+        ["Laura", 14217],
+        ["Maria Cecília", 13954],
+        ["Maria Alice", 12724],
+        ["Aurora", 11031],
+        ["Antonella", 9723],
+        ["Ísis", 9524]
+      ],
+      "boys": [
+        ["Miguel", 22142],
+        ["Gael", 19883],
+        ["Ravi", 19121],
+        ["Theo", 18493],
+        ["Heitor", 17726],
+        ["Arthur", 16872],
+        ["Noah", 16236],
+        ["Davi", 15601],
+        ["Bernardo", 14398],
+        ["Samuel", 12861]
+      ]
+    },
+    {
+      "year": 2025,
+      "source": "https://sul21.com.br/noticias/geral/2025/12/pelo-2o-ano-helena-lidera-ranking-de-nomes-registrados-veja-a-lista/",
+      "girls": [
+        ["Helena", 28271],
+        ["Maitê", 20677],
+        ["Cecília", 20378],
+        ["Maria Cecília", 16889],
+        ["Aurora", 16506],
+        ["Alice", 14777],
+        ["Laura", 14487],
+        ["Antonella", 10436],
+        ["Ísis", 10378],
+        ["Heloísa", 9703]
+      ],
+      "boys": [
+        ["Ravi", 21982],
+        ["Miguel", 21654],
+        ["Heitor", 17751],
+        ["Arthur", 17514],
+        ["Theo", 16766],
+        ["Gael", 16201],
+        ["Bernardo", 15395],
+        ["Davi", 14425],
+        ["Noah", 14182],
+        ["Samuel", 14021]
+      ]
+    },
+    {
+      "year": 2026,
+      "source": "https://www.correiobraziliense.com.br/brasil/2026/12/7558039-nomes-de-bebes-mais-registrados-em-2026-helena-e-miguel-lideram-lista.html",
+      "girls": [
+        ["Helena", 28430],
+        ["Cecília", 21246],
+        ["Maria Cecília", 19090],
+        ["Aurora", 18731],
+        ["Maitê", 16588],
+        ["Alice", 14017],
+        ["Maria Helena", 13173],
+        ["Laura", 12585],
+        ["Maria Alice", 11462],
+        ["Antonella", 11306]
+      ],
+      "boys": [
+        ["Miguel", 20831],
+        ["Ravi", 17285],
+        ["Arthur", 16502],
+        ["Heitor", 16345],
+        ["Benício", 15806],
+        ["Theo", 15100],
+        ["Samuel", 14087],
+        ["Bernardo", 13818],
+        ["Davi", 13661],
+        ["Levi", 12640]
+      ]
+    }
+  ]
+}
