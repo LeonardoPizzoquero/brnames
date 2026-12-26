@@ -127,9 +127,11 @@ export default function NameResult({ name, counts, t }: Props) {
             type="button"
             className="quiet"
             onClick={() =>
-              void drawPicture(paints, { name, line: `${t.imageTitle}, ${born}`, address: location.host }).then(
-                (blob) => save(blob, `${name.toLowerCase()}.png`),
-              )
+              void drawPicture(paints, {
+                name: name.toUpperCase(),
+                line: `${t.imageTitle}, ${born}`,
+                address: location.host,
+              }).then((blob) => save(blob, `${name.toLowerCase()}.png`))
             }
           >
             {t.image}

@@ -26,6 +26,9 @@ export function inPortuguese(ids: string[]): string {
 const pt = {
   title: (name: string) => (name ? `O nome ${name} no mapa do Brasil` : 'O mapa do seu nome no Brasil'),
   question: 'Digite um nome',
+  placeholder: 'Ex.: Maria',
+  examples: 'Ou veja',
+  hull: 'SEU NOME',
   show: 'Ver o mapa',
   loading: 'Buscando o nome…',
   notFound: (name: string) =>
@@ -81,6 +84,9 @@ const pt = {
 const en: typeof pt = {
   title: (name) => (name ? `The name ${name} on the map of Brazil` : 'The map of your name in Brazil'),
   question: 'Type a name',
+  placeholder: 'e.g. Maria',
+  examples: 'Or see',
+  hull: 'YOUR NAME',
   show: 'Show the map',
   loading: 'Looking up the name…',
   notFound: (name) => `The 2010 census does not publish ${name}: fewer than 20 people had it. Try another spelling.`,

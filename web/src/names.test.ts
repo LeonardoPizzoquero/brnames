@@ -1,9 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import brazil from './generated/brazil.json';
-import { decadeIndex, loadCounts, normalizeName } from './names.ts';
+import { decadeIndex, displayName, loadCounts, normalizeName } from './names.ts';
 
 const answer = (body: unknown) => Promise.resolve(new Response(JSON.stringify(body)));
+
+describe('displayName', () => {
+  it.each([
+    ['  joão pedro ', 'João'],
+    ['CONCEIÇÃO', 'Conceição'],
+    ["d'ávila", 'Dávila'],
+    ['jose\u0301', 'José'],
+    ['42', ''],
+  ])('%s becomes %s', (text, name) => expect(displayName(text)).toBe(name));
+});
 
 describe('normalizeName', () => {
   it.each([

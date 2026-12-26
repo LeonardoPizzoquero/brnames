@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
+import Boat from './Boat.tsx';
 import { texts } from './i18n.ts';
 import LeadMap from './LeadMap.tsx';
-import { loadCounts, normalizeName, type Counts } from './names.ts';
+import { displayName, loadCounts, normalizeName, type Counts } from './names.ts';
 import NameResult from './NameResult.tsx';
 import { readRoute, writeRoute, type Route } from './route.ts';
 
-const EXAMPLE = 'GABRIEL';
+const EXAMPLES = ['Maria', 'Raimundo', 'Gabriel'];
 
 /** What came back for one request. `request` tells an old answer from the current one. */
 type Answer = { request: string } & ({ status: 'missing' | 'failed' } | { status: 'ready'; counts: Counts });
@@ -15,7 +16,7 @@ export default function App() {
   const [route, setRoute] = useState<Route>(() => readRoute(location));
   const [attempt, setAttempt] = useState(0);
   const [answer, setAnswer] = useState<Answer | null>(null);
-  const name = route.name || EXAMPLE;
+  const { name } = route;
   const [typed, setTyped] = useState(name);
   const field = useRef<HTMLInputElement>(null);
   const t = texts[route.language];
@@ -24,7 +25,7 @@ export default function App() {
 
   const enter = useCallback((next: Route) => {
     setRoute(next);
-    setTyped(next.name || EXAMPLE);
+    setTyped(next.name);
   }, []);
   const go = (next: Route) => {
     history.pushState(null, '', writeRoute(next));
@@ -38,8 +39,9 @@ export default function App() {
   }, [enter]);
 
   useEffect(() => {
+    if (!name) return;
     const stop = new AbortController();
-    loadCounts(name, stop.signal).then(
+    loadCounts(normalizeName(name), stop.signal).then(
       (counts) => {
         if (!stop.signal.aborted)
           setAnswer(counts ? { request, status: 'ready', counts } : { request, status: 'missing' });
@@ -53,10 +55,9 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = t.locale;
-    document.title = t.title(route.name);
-  }, [t, route.name]);
+    document.title = t.title(name);
+  }, [t, name]);
 
-  const letters = Math.max(typed.length, 4);
   return (
     <>
       <header className="hull">
@@ -77,37 +78,61 @@ export default function App() {
             ))}
           </span>
         </nav>
-        <h1>{t.title(route.name)}</h1>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            const wanted = normalizeName(typed);
-            if (wanted) go({ ...route, name: wanted });
-            field.current?.blur();
-          }}
-        >
-          <label htmlFor="name">{t.question}</label>
-          <div className="painted">
-            <input
-              id="name"
-              ref={field}
-              style={{ '--letters': letters } as CSSProperties}
-              value={typed}
-              onChange={(event) => setTyped(event.target.value.toUpperCase())}
-              onFocus={(event) => event.target.select()}
-              maxLength={24}
-              autoComplete="given-name"
-              autoCapitalize="characters"
-              spellCheck={false}
-              enterKeyHint="search"
-            />
+        <div className="wake" aria-hidden="true" />
+        <div className="scene">
+          <div className="ask">
+            <h1>{t.title(name)}</h1>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                const wanted = displayName(typed);
+                if (wanted) go({ ...route, name: wanted });
+                field.current?.blur();
+              }}
+            >
+              <label htmlFor="name">{t.question}</label>
+              <div className="field">
+                <input
+                  id="name"
+                  ref={field}
+                  value={typed}
+                  placeholder={t.placeholder}
+                  onChange={(event) => setTyped(event.target.value)}
+                  onFocus={(event) => event.target.select()}
+                  maxLength={40}
+                  autoComplete="given-name"
+                  autoCapitalize="words"
+                  spellCheck={false}
+                  enterKeyHint="search"
+                />
+                <button type="submit">{t.show}</button>
+              </div>
+            </form>
+            <p className="examples">
+              {t.examples}{' '}
+              {EXAMPLES.map((example) => (
+                <a
+                  key={example}
+                  href={writeRoute({ ...route, name: example })}
+                  onClick={(event) => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                    event.preventDefault();
+                    go({ ...route, name: example });
+                  }}
+                >
+                  {example}
+                </a>
+              ))}
+            </p>
           </div>
-          <button type="submit">{t.show}</button>
-        </form>
-        <div className="stripes" aria-hidden="true" />
+          <div key={name} className={name ? 'arrives' : undefined}>
+            <Boat name={displayName(typed).toUpperCase()} empty={t.hull} />
+          </div>
+        </div>
+        <div className="water" aria-hidden="true" />
       </header>
       <main>
-        {state?.status === 'ready' ? (
+        {!name ? null : state?.status === 'ready' ? (
           <NameResult key={name} name={name} counts={state.counts} t={t} />
         ) : (
           <div className="notice" role="status">
