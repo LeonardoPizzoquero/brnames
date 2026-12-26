@@ -107,6 +107,25 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the names most registered in a recent year, and the new ones', async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    await user.selectOptions(screen.getByLabelText('Ano'), '2024');
+    expect(screen.getByRole('link', { name: 'Helena' }).closest('li')).toHaveTextContent('Helena 22.533');
+    expect(screen.getByText('Maria Cecília').tagName).toBe('LI');
+    expect(screen.getAllByRole('link', { name: 'Aurora' })[0]!.closest('li')).toHaveTextContent('novo na lista');
+    await user.selectOptions(screen.getByLabelText('Ano'), '2005');
+    expect(screen.queryByRole('heading', { name: 'Meninas' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Cauã' })).toBeInTheDocument();
+  });
+
+  it('tells the decade in which a recent name took off, and its place in the registries', async () => {
+    history.replaceState(null, '', '/nome/gael');
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: 'Explodiu nos anos 2020' })).toBeInTheDocument();
+    expect(screen.getByText('Em 2024, foi o 2º nome de menino mais registrado nos cartórios.')).toBeInTheDocument();
+  });
+
   it('says that a name is not published', async () => {
     history.replaceState(null, '', '/nome/xyzabc');
     render(<App />);

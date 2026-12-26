@@ -101,12 +101,47 @@ const spellings = Object.fromEntries(
     .map((row) => [row.name, row.spelling[0] + row.spelling.slice(1).toLowerCase()]),
 );
 
+// The civil registries write names with their accents, and theirs are the spellings of today's children.
+const registry = JSON.parse(read('data/registry.json')).years;
+const plain = (name) =>
+  name
+    .normalize('NFD')
+    .replace(/[^a-zA-Z]/g, '')
+    .toUpperCase();
+for (const [name] of registry.flatMap(({ girls, boys }) => [...girls, ...boys]))
+  if (!name.includes(' ')) spellings[plain(name)] = name;
+
+// After 2001 there are too few candidates, but the census has everyone by decade.
+const FIRST_BOOM = 7; // the 2000s, counting from the people born before 1940
+const LEAST_RATIO = 3;
+const LEAST_PEOPLE = 5000;
+const inDecade = (d) => brazil.states.reduce((sum, state) => sum + state.people[d], 0);
+const booms = [];
+for (const [name, { country }] of names)
+  for (let d = FIRST_BOOM; d < country.length; d += 1) {
+    // Half a person at least, so that a name nobody had can be compared.
+    const before = Math.max(country[d - 1], 0.5) / inDecade(d - 1);
+    const share = country[d] / inDecade(d);
+    const ratio = share / before;
+    if (country[d] >= LEAST_PEOPLE && ratio >= LEAST_RATIO)
+      booms.push({
+        name,
+        decade: 1930 + 10 * d,
+        ratio: Number(ratio.toFixed(1)),
+        gain: Number((1000 * (share - before)).toFixed(2)),
+        people: country[d],
+      });
+  }
+booms.sort((a, b) => a.decade - b.decade || b.ratio - a.ratio);
+
 const study = JSON.parse(read('study/results.json'));
 const generated = new URL('src/generated/', web);
 mkdirSync(generated, { recursive: true });
 writeFileSync(new URL('brazil.json', generated), JSON.stringify(brazil));
 writeFileSync(new URL('shards.json', generated), JSON.stringify([...shards.keys()].sort()));
 writeFileSync(new URL('popular.json', generated), JSON.stringify(popular));
+writeFileSync(new URL('registry.json', generated), JSON.stringify(registry));
+writeFileSync(new URL('booms.json', generated), JSON.stringify(booms));
 writeFileSync(new URL('spellings.json', generated), JSON.stringify(spellings));
 writeFileSync(
   new URL('takeoffs.json', generated),

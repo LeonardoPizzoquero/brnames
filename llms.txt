@@ -9,6 +9,7 @@
 - Other names: `https://servicodados.ibge.gov.br/api/v3/nomes/2022/nome/{name}?localidade={state code}`, field `decadas`.
 - The same data as CSV: [data/](https://github.com/LeonardoPizzoquero/brnames/tree/main/data).
 - The 365 names that took off in a single year, from 1945 to 2001: [data/takeoffs.csv](https://github.com/LeonardoPizzoquero/brnames/blob/main/data/takeoffs.csv).
+- The ten names most registered for girls and boys in each year from 2017 to 2026: [data/registry.json](https://github.com/LeonardoPizzoquero/brnames/blob/main/data/registry.json).
 - A link to a name: `https://brnames.leonardopizzoquero.dev/nome/gabriel`.
 
 ## Read it right

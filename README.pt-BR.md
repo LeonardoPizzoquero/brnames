@@ -63,6 +63,7 @@ primeira pesquisa foi escrita e testada com o Censo 2010.
 | `data/takeoffs.csv` | os 365 saltos claros de 1945 a 2001, com o evento que coincide, se houver |
 | `data/events.json` | personagens de 181 novelas e 12 seleções da Copa |
 | `data/events_recent.json` | o mesmo de 1995 a 2001, para o site |
+| `data/registry.json` | os dez nomes mais registrados de meninas e meninos, de 2017 a 2026, pela Arpen-Brasil, com a reportagem de cada ano |
 | `data/spellings.csv` | os acentos mais usados em 805 nomes |
 | `data/cities.csv.gz`, `data/cities.csv` | os 344 nomes da pesquisa em 154 cidades, e as cidades |
 | `data/states.csv` | estados: capital, renda por pessoa em 1991, pessoas por década de nascimento |
