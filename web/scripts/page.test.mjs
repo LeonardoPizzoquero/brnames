@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { replaceOnce, selfContained } from './page.mjs';
 
@@ -22,6 +22,43 @@ describe('selfContained', () => {
 
   it('fails when the build changes shape', () => {
     expect(() => selfContained('<head></head>', () => '')).toThrow('stylesheet');
+  });
+});
+
+describe('the reload after a failed script', () => {
+  const code = selfContained(html, () => '').match(/<script>([^]*?)<\/script>/)[1];
+  const reload = vi.fn();
+  const marks = new Map();
+  let fail;
+
+  /** Runs the code of the page as a new visit in the same tab. */
+  const open = () => {
+    const storage = { getItem: (key) => marks.get(key) ?? null, setItem: (key, value) => marks.set(key, value) };
+    const listen = (_event, listener) => (fail = listener);
+    new Function('addEventListener', 'sessionStorage', 'location', code)(listen, storage, { reload });
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    marks.clear();
+    reload.mockClear();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('happens once per tab for the script of the app', () => {
+    for (let visit = 0; visit < 3; visit++) {
+      open();
+      fail({ target: { tagName: 'SCRIPT', type: 'module' } });
+      vi.runAllTimers();
+    }
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('never happens for a blocked visit counter', () => {
+    open();
+    fail({ target: { tagName: 'SCRIPT', type: '' } });
+    vi.runAllTimers();
+    expect(reload).not.toHaveBeenCalled();
   });
 });
 

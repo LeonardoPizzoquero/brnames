@@ -5,12 +5,14 @@ export function replaceOnce(text, from, to) {
 }
 
 // For some seconds after a deployment, Cloudflare may serve the new page and still not know its files, and answers with
-// the page itself instead. So the styles go inside the page, and a script that does not start is asked for again, once.
+// the page itself instead. So the styles go inside the page, and if the app's script fails the page reloads, once per tab.
+// Only the app's script counts: visitors who block trackers always fail to load the visit counter. The mark is never
+// cleared, so nothing can make the page reload over and over.
 const RETRY = `<script>
       addEventListener(
         'error',
         (event) => {
-          if (event.target.tagName !== 'SCRIPT' || sessionStorage.getItem('retried')) return;
+          if (event.target.type !== 'module' || sessionStorage.getItem('retried')) return;
           sessionStorage.setItem('retried', '1');
           setTimeout(() => location.reload(), 2000);
         },
