@@ -1,16 +1,16 @@
 // Gives the most common names a page of their own, so that search engines and link previews can read them.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+import { replaceOnce, selfContained } from './page.mjs';
+
 const SITE = 'https://brnames.leonardopizzoquero.dev';
 const dist = new URL('../dist/', import.meta.url);
 const popular = JSON.parse(readFileSync(new URL('../src/generated/popular.json', import.meta.url), 'utf8'));
 const spellings = JSON.parse(readFileSync(new URL('../src/generated/spellings.json', import.meta.url), 'utf8'));
-const template = readFileSync(new URL('index.html', dist), 'utf8');
-
-function replaceOnce(text, from, to) {
-  if (text.split(from).length !== 2) throw new Error(`index.html should have exactly one: ${from}`);
-  return text.replace(from, to);
-}
+const template = selfContained(readFileSync(new URL('index.html', dist), 'utf8'), (path) =>
+  readFileSync(new URL(`.${path}`, dist), 'utf8'),
+);
+writeFileSync(new URL('index.html', dist), template);
 
 mkdirSync(new URL('nome/', dist), { recursive: true });
 for (const name of popular) {
