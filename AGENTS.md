@@ -44,5 +44,7 @@ On Windows, TypeScript cannot start from a very long path: use a short one.
 - **Say what the data says.** People by where they *lived* in the year of the census. An event in the year of a take-off is a
   coincidence, not a cause. A zero is "none, or too few to publish". No causes.
 - **Be kind to IBGE.** At most six requests at a time, and only for names that are not in the files.
+- **Do not put the styles back in a file.** Right after a deployment, Cloudflare may answer a new file with the page itself.
+  `web/scripts/page.mjs` keeps the styles inside the page and asks again for a script that did not arrive.
 - English in code and documentation. The site is in Portuguese first; both languages have the same entries. `README.pt-BR.md`
   mirrors `README.md`. Conventional Commits.
