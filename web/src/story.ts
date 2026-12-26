@@ -11,6 +11,8 @@ export interface Story {
   perThousand: number[][];
   national: number[];
   peak: number;
+  /** The peak is the last decade: the name may still be growing. */
+  rising: boolean;
   /** The decade in which the name took off, with the states where it was already most common. */
   start: { decade: number; states: string[] } | null;
   /** The states where the name is most common in its peak decade. */
@@ -40,10 +42,11 @@ export function tellStory(counts: Counts): Story {
   // A name that was already common in the first decade has no take-off to show.
   const early = takeOff > 0 && takeOff < peak ? topStates(counts, perThousand, takeOff, 3) : [];
   return {
-    people: sum(counts.country),
+    people: counts.total,
     perThousand,
     national,
     peak,
+    rising: peak === DECADES.length - 1,
     start: early.length ? { decade: takeOff, states: early } : null,
     strongest: topStates(counts, perThousand, peak, 3),
   };

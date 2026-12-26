@@ -5,17 +5,29 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App.tsx';
 import brazil from './generated/brazil.json';
 
-const row = (peak: number) => [0, 0, 0, 50, 100, 200, 400, peak, 900];
+const row = (peak: number) => [0, 0, 50, 100, 200, 400, peak, 900, 800, 100];
 const shard = {
-  GABRIEL: { country: row(150_000), states: brazil.states.map((state) => row(state.id === 'RJ' ? 90_000 : 2_000)) },
-  GAEL: { country: row(27_000), states: brazil.states.map(() => row(1_000)) },
+  AMARILDO: { country: row(60_000), total: 61_000, states: brazil.states.map(() => row(2_000)) },
+  GAVI: {
+    country: [0, 0, 0, 0, 0, 0, 0, 0, 900, 90_000],
+    total: 91_000,
+    states: brazil.states.map(() => [0, 0, 0, 0, 0, 0, 0, 0, 30, 3_000]),
+  },
+  GABRIEL: {
+    country: row(150_000),
+    total: 160_000,
+    states: brazil.states.map((state) => row(state.id === 'RJ' ? 90_000 : 2_000)),
+  },
+  GAEL: { country: row(27_000), total: 30_000, states: brazil.states.map(() => row(1_000)) },
 };
 
 beforeEach(() => {
   history.replaceState(null, '', '/');
   vi.stubGlobal(
     'fetch',
-    vi.fn((url: string) => Promise.resolve(new Response(JSON.stringify(url.startsWith('/names/') ? shard : [])))),
+    vi.fn((url: string) =>
+      Promise.resolve(new Response(JSON.stringify(shard), { status: url.startsWith('/names/') ? 200 : 404 })),
+    ),
   );
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -72,6 +84,27 @@ describe('App', () => {
     const brazilMap = screen.getByRole('group', { name: 'Mapa do Brasil: Gabriel, nascidos nos anos 1980' });
     await user.click(within(brazilMap).getByRole('button', { name: /^Bahia/ }));
     expect(screen.getByText(/400 pessoas/)).toBeInTheDocument();
+  });
+
+  it('says that the peak of a name is now', async () => {
+    history.replaceState(null, '', '/nome/gavi');
+    render(<App />);
+    expect(await screen.findByText(/O auge é agora: .* de 2020 a 2022/)).toBeInTheDocument();
+  });
+
+  it('shows the names that took off in a year, and why one of them may have', async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    await user.selectOptions(screen.getByLabelText('Ano'), '1962');
+    expect(screen.getByRole('link', { name: 'Amarildo' })).toHaveAttribute('href', '/nome/amarildo');
+    await user.selectOptions(screen.getByLabelText('Ano'), '1956');
+    expect(screen.getByText(/Nenhum nome deu um salto/)).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Ano'), '1962');
+    await user.click(screen.getByRole('link', { name: 'Amarildo' }));
+    expect(await screen.findByRole('heading', { name: 'Explodiu em 1962' })).toBeInTheDocument();
+    expect(
+      screen.getByText(/um jogador chamado Amarildo foi à Copa pelo Brasil. Pode ser coincidência/),
+    ).toBeInTheDocument();
   });
 
   it('says that a name is not published', async () => {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import BirthYear from './BirthYear.tsx';
 import Boat from './Boat.tsx';
 import { texts } from './i18n.ts';
 import LeadMap from './LeadMap.tsx';
@@ -148,6 +149,14 @@ export default function App() {
             )}
           </div>
         )}
+        <BirthYear
+          t={t}
+          addressOf={(chosen) => writeRoute({ ...route, name: chosen })}
+          onChoose={(chosen) => {
+            go({ ...route, name: chosen });
+            scrollTo({ top: 0 });
+          }}
+        />
         <LeadMap t={t} />
       </main>
       <footer>

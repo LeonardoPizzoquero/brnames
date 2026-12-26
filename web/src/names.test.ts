@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import brazil from './generated/brazil.json';
-import { decadeIndex, displayName, loadCounts, normalizeName } from './names.ts';
+import { displayName, loadCounts, normalizeName, withAccents } from './names.ts';
 
 const answer = (body: unknown) => Promise.resolve(new Response(JSON.stringify(body)));
 
@@ -26,41 +26,47 @@ describe('normalizeName', () => {
   ])('%s becomes %s', (text, name) => expect(normalizeName(text)).toBe(name));
 });
 
-describe('decadeIndex', () => {
+describe('withAccents', () => {
   it.each([
-    ['1930[', 0],
-    ['[1930,1940[', 1],
-    ['[2000,2010[', 8],
-  ])('%s is %i', (period, index) => expect(decadeIndex(period)).toBe(index));
+    ['Joao', 'João'],
+    ['Enzo', 'Enzo'],
+  ])('%s becomes %s', (name, written) => expect(withAccents(name)).toBe(written));
 });
 
 describe('loadCounts', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('reads a common name from the site alone', async () => {
-    const rows = brazil.states.map((_, i) => (i === 0 ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : 0));
-    const fetch = vi.fn(() => answer({ GABRIEL: { country: [9, 9, 9, 9, 9, 9, 9, 9, 99], states: rows } }));
+    const people = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const rows = brazil.states.map((_, i) => (i === 0 ? people : 0));
+    const fetch = vi.fn(() => answer({ GABRIEL: { country: people, total: 60, states: rows } }));
     vi.stubGlobal('fetch', fetch);
     const counts = await loadCounts('GABRIEL');
-    expect(counts?.country[8]).toBe(99);
+    expect(counts?.total).toBe(60);
     expect(fetch).toHaveBeenCalledExactlyOnceWith('/names/ga.json', expect.anything());
-    expect(counts?.states[0]?.[8]).toBe(9);
-    expect(counts?.states[1]).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    expect(counts?.states[0]?.[9]).toBe(10);
+    expect(counts?.states[1]).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   });
 
   it('asks IBGE for a rare name, one state at a time', async () => {
     const fetch = vi.fn((url: string) => {
       if (url.startsWith('/names/')) return answer({});
-      return answer([{ res: [{ periodo: '[1990,2000[', frequencia: url.includes('=33') ? 21 : 1 }] }]);
+      if (url.endsWith('=11')) return Promise.resolve(new Response('', { status: 404 }));
+      return answer({ frequencia: 90, decadas: [{ '1990': url.includes('=33') ? 21 : 1 }, { '2020': 4 }] });
     });
     vi.stubGlobal('fetch', fetch);
     const counts = await loadCounts('GAZILDA');
+    const of = (id: string) => counts?.states[brazil.states.findIndex((state) => state.id === id)];
     expect(fetch).toHaveBeenCalledTimes(2 + brazil.states.length);
-    expect(counts?.states[brazil.states.findIndex((state) => state.id === 'RJ')]?.[7]).toBe(21);
+    expect(counts?.total).toBe(90);
+    expect(of('RJ')).toEqual([0, 0, 0, 0, 0, 0, 21, 0, 0, 4]);
+    expect(of('RO')).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   });
 
   it('says so when the census does not publish the name', async () => {
-    vi.stubGlobal('fetch', (url: string) => answer(url.startsWith('/names/') ? {} : []));
+    vi.stubGlobal('fetch', (url: string) =>
+      url.startsWith('/names/') ? answer({}) : Promise.resolve(new Response('', { status: 404 })),
+    );
     expect(await loadCounts('GAXYZ')).toBeNull();
   });
 

@@ -31,7 +31,7 @@ export default function Decades({ national, chosen, onChoose, t }: Props) {
               <span className="bar-fill" style={{ height: `${(100 * national[d]!) / top}%` }} />
             </span>
             <span className="bar-year" aria-hidden="true">
-              {year < 1930 ? t.before : year}
+              {year < 1940 ? t.before : year}
             </span>
           </label>
         ))}

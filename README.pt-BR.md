@@ -1,13 +1,13 @@
 # brnames
 
-**Como os nomes viajaram pelo Brasil.** O mapa de qualquer nome por estado e década de nascimento, e uma pesquisa sobre os lugares
-que adotam os nomes primeiro.
+**Como os nomes viajaram pelo Brasil.** O mapa de qualquer nome por estado e década de nascimento, até 2022, o ano em que os nomes
+explodiram e duas pesquisas: que lugares adotam os nomes primeiro, e se novelas e Copas fazem nomes.
 
 [**Abrir o mapa**](https://brnames.leonardopizzoquero.dev) · [English](README.md)
 
 [![Um barco da Amazônia com "seu nome" pintado no casco, em um rio ao amanhecer](web/public/card.png)](https://brnames.leonardopizzoquero.dev)
 
-## O que a pesquisa encontrou
+## Onde os nomes chegam primeiro
 
 O Rio de Janeiro adota os nomes cerca de 2,6 anos antes do resto do país, e Rondônia, 4,6 anos depois. A regra foi
 [escrita antes de os dados serem baixados](study/RULE.md), e os 216 nomes que decidiram foram abertos uma única vez.
@@ -38,15 +38,30 @@ Todos os estados e 154 cidades estão em [`study/results.json`](study/results.js
 - O IBGE esconde contagens pequenas e publica décadas, não anos. O número de anos é uma estimativa feita a partir das décadas.
 - A pesquisa descreve uma ordem. Não diz por que ela existe, nem que um estado copia o outro.
 
+## O ano em que o nome explodiu
+
+O IBGE publica décadas. A data de nascimento de 2,3 milhões de candidatos a eleições (TSE) dá os anos, e alguns nomes explodem em um só:
+Amarildo em 1962, quando ele entrou no lugar de Pelé e o Brasil ganhou a Copa, e Édipo em 1987, com a novela *Mandala*.
+
+Dos 100 maiores saltos, 21 coincidem com um personagem ou jogador de [uma lista feita antes](study/takeoff/RULE.md), contra 8 por acaso.
+O personagem ou jogador médio mexe pouco com o nome: cerca de 11%, abaixo do limite escrito antes do teste. O site mostra a coincidência
+e avisa que pode ser só isso.
+
 ## Os dados
 
-Contagens por primeiro nome e década de nascimento, sem acentos, do [serviço de nomes](https://servicodados.ibge.gov.br/api/docs/nomes?versao=2)
-aberto do IBGE.
+Contagens por primeiro nome e década de nascimento, sem acentos, do serviço de nomes aberto do IBGE. O site mostra o Censo 2022. A
+primeira pesquisa foi escrita e testada com o Censo 2010.
 
 | Arquivo | Conteúdo |
 |---|---|
-| `data/names.csv.gz` | 5.093 nomes por estado |
-| `data/country.csv.gz` | os mesmos nomes no país inteiro |
+| `data/names_2022.csv.gz` | 5.117 nomes por estado, Censo 2022: todo nome com pelo menos 2.000 pessoas |
+| `data/country_2022.csv.gz`, `data/totals_2022.csv` | os mesmos nomes no país inteiro |
+| `data/people_2022.csv` | todas as pessoas por estado e década de nascimento, Censo 2022 |
+| `data/names.csv.gz`, `data/country.csv.gz` | 5.093 nomes, Censo 2010 |
+| `data/years.csv.gz` | 3.522 nomes por ano de nascimento, entre candidatos a eleições |
+| `data/takeoffs.csv` | os 294 saltos claros, com o evento que coincide, se houver |
+| `data/events.json` | personagens de 181 novelas e 12 seleções da Copa |
+| `data/spellings.csv` | os acentos mais usados em 805 nomes |
 | `data/cities.csv.gz`, `data/cities.csv` | os 344 nomes da pesquisa em 154 cidades, e as cidades |
 | `data/states.csv` | estados: capital, renda por pessoa em 1991, pessoas por década de nascimento |
 | `data/study_names.csv` | os nomes da pesquisa, o grupo e o sexo |
@@ -58,23 +73,25 @@ Uma linha ausente quer dizer "ninguém, ou poucos para divulgar".
 from pathlib import Path
 from brnames import NameTable
 
-table = NameTable.load(Path("data/names.csv.gz"))
+table = NameTable.load(Path("data/names_2022.csv.gz"))
 rio = table.places.index("RJ")
-print(table.counts[table.names.index("GABRIEL"), rio])  # pessoas por década de nascimento
+print(dict(zip(table.decades, table.counts[table.names.index("ENZO"), rio])))
 ```
 
 ## Repetir as contas
 
 ```bash
 pip install -e .
-brnames study                     # todos os números acima, em cerca de meio minuto
+brnames study                     # onde os nomes chegam primeiro, em cerca de meio minuto
+brnames takeoff                   # novelas e Copas, em poucos segundos
 ```
 
-O site está em [`web/`](web): `npm install && npm run dev`. Ele lê 5.093 nomes dos próprios arquivos e pergunta os outros ao IBGE.
+O site está em [`web/`](web): `npm install && npm run dev`. Ele lê 5.117 nomes dos próprios arquivos e pergunta os outros ao IBGE.
 
 ## Fontes e créditos
 
-Contagens, população e contornos: IBGE, Censo 2010. Renda: Atlas do Desenvolvimento Humano, pelo Ipeadata, com peso pela população
+Contagens e população: IBGE, Censos 2010 e 2022; contornos: IBGE. Anos de nascimento: candidatos a eleições, dados abertos do TSE;
+aqui só há contagens por nome e ano. Novelas e seleções: Wikipédia, CC BY-SA 4.0. Renda: Atlas do Desenvolvimento Humano, pelo Ipeadata, com peso pela população
 de cada cidade em 1991. A lista de nomes a consultar veio do conjunto
 [genero-nomes](https://brasil.io/dataset/genero-nomes/nomes/) do Brasil.IO.
 
